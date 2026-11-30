@@ -38,6 +38,10 @@ func anchors() -> Array[Vector3]:
 			if is_instance_valid(kart) and kart.is_inside_tree():
 				result.append(kart.global_position)
 				result.append(kart.global_position + kart.velocity * 2.0)
+				if definition.id == "wennappuwa":
+					var lookahead := clampf(kart.velocity.length()*4.0,90.0,250.0)
+					result.append(game.circuit.sample(kart.last_s + lookahead*0.5))
+					result.append(game.circuit.sample(kart.last_s + lookahead))
 			var camera: Camera3D=game.local_players[slot].camera
 			if is_instance_valid(camera) and camera.is_inside_tree():result.append(camera.global_position)
 	if result.is_empty():result.append(game.circuit.sample(0))
@@ -65,7 +69,7 @@ func _process(dt: float) -> void:
 	if timer>.25:timer=0.;refresh()
 
 func update_view_distance() -> void:
-	var distance: float = VIEW_DISTANCES[game.graphics.draw_distance]
+	var distance: float = VIEW_DISTANCES[0 if game.graphics.performance_mode else game.graphics.draw_distance]
 	if distance == view_distance:return
 	view_distance=distance
 	for material in fade_materials.values():
@@ -108,6 +112,11 @@ func refresh(initial: bool = false) -> void:
 					began=Time.get_ticks_usec();LeoSceneInstances.restore_one(item);LeoAssets.apply_overrides(item,false)
 					if item is MeshInstance3D:
 						apply_distance_fade(item)
+					elif item is MultiMeshInstance3D and item.material_override is BaseMaterial3D:
+						item.material_override=faded_material(item.material_override)
+					if item.has_meta("pilot_grass"):
+						item.visible=game.graphics.grass_3d
+						item.add_to_group("pilot_grass")
 					LeoPreparationBudget.record(began)
 				if halted:node.free();break
 				await LeoPreparationBudget.checkpoint(get_tree())

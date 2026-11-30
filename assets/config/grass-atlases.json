@@ -24,6 +24,18 @@
     "route": "7d5921a1f3041cfe786ec63199541db9a1a12dbad7cd08e172b0ded213494e49",
     "packs": [
       "30705142ead02d8751592f5403753a5657958dddbcb47e076e0ac82f13d4b728"
+    ],
+    "variants": [
+      {
+        "route": "7d5921a1f3041cfe786ec63199541db9a1a12dbad7cd08e172b0ded213494e49",
+        "packs": [
+          "30705142ead02d8751592f5403753a5657958dddbcb47e076e0ac82f13d4b728",
+          "016658549919dc99f426533891a63ec703d7f7bb32daa262446ba3524fde143a",
+          "2744fb53323174360de463d04b4bbd409687d53ceb83522f94d5611cec3ace5a",
+          "8b06da12e7d27f777f0aed0ebe64e6625de743e445c4ace9cc991233de668ebf"
+        ],
+        "atlas": "res://assets/tracks/grass_wennappuwa_beta5.res"
+      }
     ]
   }
 }

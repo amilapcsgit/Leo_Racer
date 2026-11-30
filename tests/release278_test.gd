@@ -133,6 +133,18 @@ func settings() -> void:
 	game.load_settings()
 	check(game.selected_laps == 3 and game.chosen_track_id == "astra_coast", "New profiles default to three laps on Astra Lotus Coast")
 	check(game.reduced_motion and game.selected_kart == game.catalog.vehicle_index(&"bigster"), "New profiles default to Reduced Motion and Bigster")
+	var graphics: LeoGraphicsSettings = game.graphics
+	check(graphics.grass_3d and not graphics.hd_grass and not graphics.performance_mode, "Existing profiles use the grass defaults")
+	graphics.set_scenery_option("performance_mode",true)
+	check(graphics.performance_mode and graphics.show_fps,"Performance mode defaults to showing the FPS counter")
+	graphics.set_scenery_option("show_fps",false)
+	check(not graphics.show_fps and graphics.performance_mode,"FPS can be hidden independently")
+	graphics.preset(3)
+	check(graphics.ultra and graphics.grass_3d and graphics.hd_grass and not graphics.performance_mode,"Ultra enables both grass options")
+	graphics.read(ConfigFile.new())
+	var gallery := LeoLoadingBackdrops.paths("astra_coast")
+	check(gallery == LeoLoadingBackdrops.paths("wennappuwa"),"All races share the same loading gallery")
+	check(gallery.has("res://assets/ui/boot/gallery279/dalada.png") and gallery.has("res://assets/ui/boot/gallery282/wennappuwa.png"),"Approved and new artwork both load")
 	for track_definition in game.tracks:
 		var course := LeoCircuit.new(track_definition)
 		for index in course.boosts.size():

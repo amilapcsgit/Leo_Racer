@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod0.res" id="1"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod1.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod2.res" id="3"]
+
+[node name="PalmCoconutTall" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+visibility_range_begin = 0.0
+visibility_range_end = 25.0
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+visibility_range_begin = 25.0
+visibility_range_end = 90.0
+
+[node name="LOD2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3")
+visibility_range_begin = 90.0
+visibility_range_end = 210.0
+cast_shadow = 0

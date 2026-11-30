@@ -57,6 +57,7 @@ func create_timer(seconds: float,always: bool=true,physics: bool=false,ignore_sc
     mapping.update(teardown280='teardown280_test', environment280='environment280_test', tire280='tire280_test', finish_order280='finish_order280_test', swap_width280='swap_width280_test',
                    core280_profile='core280_profile', road_corridor280='road_corridor280_probe', input='local_input_test', ranking='local_ranking_test', race='local_race_test')
     mapping['grass_pilot']='grass_pilot'
+    mapping['wenn282_scenery']='wenn282_scenery_probe'
     for name,source in mapping.items():
         script=(ROOT/'tests'/ (source+'.gd')).read_text(encoding='utf-8')
         script=script.replace('extends SceneTree',adapter,1).replace(',self)',',get_tree())')

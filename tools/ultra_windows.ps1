@@ -21,7 +21,14 @@ try {
     }
     $assets=Join-Path $project 'build/content-baseline/GameAssets'
     if (@(Get-ChildItem "$assets/vehicles/*/vehicle.json").Count -ne 21 -or @(Get-ChildItem "$assets/tracks/*/manifest.json").Count -ne 3) {throw 'Stage all 21 cars and three tracks before testing'}
-    if (-not $TrackSource) {$TrackSource=Join-Path $project 'build/tracks280'}
+    if (-not $TrackSource) {
+        $TrackSource=Join-Path $project 'build/tracks280'
+        if ($version -eq '2.8.2') {
+            $TrackSource=Join-Path $project 'build/tracks282'
+            & $Python tools/restore_tracks282.py $TrackSource
+            if ($LASTEXITCODE -ne 0) {throw 'Locked 2.8.2 track restore failed'}
+        }
+    }
     $TrackSource=(Resolve-Path $TrackSource).Path
     if (@(Get-ChildItem "$TrackSource/*/manifest.json").Count -ne 4) {throw 'Stage the four 2.8 tracks before testing'}
     $env:LEO_RELEASE_TRACKS=$TrackSource

@@ -43,9 +43,15 @@ static func prepare(game: Node3D) -> void:
 				var active_camera: Camera3D=game.local_players[mini(maxi(0,kart.local_slot),game.human_count-1)].camera
 				game.world.add_child(representative);representative.global_basis=active_camera.global_basis;representative.global_position=active_camera.global_position-active_camera.global_basis.z*3.;warm_meshes.append(representative)
 	for systems in game.find_children("LiveCockpit","Node3D",true,false):systems.warm()
-	for frame in 4:
+	var draws := [0]
+	var on_draw := func(): draws[0] += 1
+	RenderingServer.frame_post_draw.connect(on_draw)
+	var deadline := Time.get_ticks_msec() + 350
+	for frame in 12:
 		await game.get_tree().process_frame
-		if DisplayServer.get_name()!="headless":await RenderingServer.frame_post_draw
+		if draws[0] >= 4 or Time.get_ticks_msec() >= deadline or DisplayServer.get_name() == "headless":
+			break
+	RenderingServer.frame_post_draw.disconnect(on_draw)
 	for entry in particles:
 		entry.node.emitting=false;entry.node.restart();entry.node.global_transform=entry.transform;entry.node.emitting=entry.emitting
 	for entry in audio:entry.node.stop();entry.node.volume_db=entry.volume

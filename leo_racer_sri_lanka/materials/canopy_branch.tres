@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/canopy_branch_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/canopy_branch_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/canopy_branch_roughness.png" id="roughness"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/canopy_branch_ao.png" id="ao"]
+
+[resource]
+resource_name = "canopy_branch"
+roughness = 0.9
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+normal_texture = ExtResource("normal")
+roughness_texture = ExtResource("roughness")
+ao_texture = ExtResource("ao")
+normal_enabled = true
+normal_scale = 0.85
+ao_enabled = true
+ao_texture_channel = 0
+roughness_texture_channel = 0
+transparency = 2
+alpha_scissor_threshold = 0.196
+cull_mode = 2

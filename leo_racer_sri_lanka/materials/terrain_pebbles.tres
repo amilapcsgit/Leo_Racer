@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/terrain_pebbles_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/terrain_pebbles_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/terrain_pebbles_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/terrain_pebbles_roughness.png" id="roughness"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/terrain_pebbles_height.png" id="height"]
+
+[resource]
+resource_name = "terrain_pebbles"
+roughness = 0.9
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+normal_texture = ExtResource("normal")
+ao_texture = ExtResource("ao")
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 0.85
+ao_enabled = true
+ao_texture_channel = 0
+roughness_texture_channel = 0

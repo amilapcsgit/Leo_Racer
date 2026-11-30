@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod0.res" id="1"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod1.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod2.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod3.res" id="4"]
+
+[node name="RockGraniteFlat" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+visibility_range_begin = 0.0
+visibility_range_end = 18.0
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+visibility_range_begin = 18.0
+visibility_range_end = 36.0
+
+[node name="LOD2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3")
+visibility_range_begin = 36.0
+visibility_range_end = 70.0
+
+[node name="LOD3" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4")
+visibility_range_begin = 70.0
+visibility_range_end = 170.0
+cast_shadow = 0

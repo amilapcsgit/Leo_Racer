@@ -115,3 +115,7 @@ installer/Release278.nsi
 installer/release279-*.nsh
 installer/Release279.nsi
 docs/screenshots/2.7.9/*.import
+
+# Generated 2.8.2 installer manifests.
+installer/Release282.nsi
+installer/release282-*.nsh

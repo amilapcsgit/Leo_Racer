@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/road_marking_yellow_double_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/road_marking_yellow_double_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/road_marking_yellow_double_ao.png" id="ao"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/road_marking_yellow_double_roughness.png" id="roughness"]
+
+[resource]
+resource_name = "road_marking_yellow_double"
+roughness = 0.9
+texture_filter = 5
+albedo_texture = ExtResource("albedo")
+normal_texture = ExtResource("normal")
+ao_texture = ExtResource("ao")
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 0.85
+ao_enabled = true
+ao_texture_channel = 0
+roughness_texture_channel = 0
+transparency = 2
+alpha_scissor_threshold = 0.480
+cull_mode = 2

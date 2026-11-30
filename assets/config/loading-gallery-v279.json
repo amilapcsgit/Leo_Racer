@@ -140,6 +140,30 @@
       "caption": "Colombo Motor Club · Home",
       "sha256": "5a35eb01643a0d023bf4eb279ca58d54e43ff7ddfba33c3802fe74bb04c216cb",
       "generation": "preserved"
+    },
+    {
+      "path": "res://assets/ui/boot/gallery282/astra_coast.png",
+      "caption": "Astra Lotus Coast",
+      "sha256": "51765c7c694a2c57f1526ba3f5a4782caab9319e67d45200dec3fe3e7a04bb4a",
+      "generation": "2.8.2-beta.1"
+    },
+    {
+      "path": "res://assets/ui/boot/gallery282/kandy_lake.png",
+      "caption": "Kandy Lake Circuit",
+      "sha256": "726406ee544ed22fb8afa67a960d341125193a00ffdba15daeafdd7a71f856c8",
+      "generation": "2.8.2-beta.1"
+    },
+    {
+      "path": "res://assets/ui/boot/gallery282/wennappuwa.png",
+      "caption": "Wennappuwa Street Circuit",
+      "sha256": "22b3dd1bdb254ef92b24224cb3e49a915529fce27a15a018ff0b9a6d9aa27cf6",
+      "generation": "2.8.2-beta.1"
+    },
+    {
+      "path": "res://assets/ui/boot/gallery282/colombo_city.png",
+      "caption": "Colombo City Grand Prix",
+      "sha256": "8aec21dce432f21afd8bf2d55e951437b48035337168ccfa354584c91a060532",
+      "generation": "2.8.2-beta.1"
     }
   ],
   "identical_copies": []

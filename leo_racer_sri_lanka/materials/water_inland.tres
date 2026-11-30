@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://leo_racer_sri_lanka/shaders/water_surface.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/water_ripple.png" id="2"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/water_foam.png" id="3"]
+[ext_resource type="Texture2D" path="res://leo_racer_sri_lanka/textures/water_depth_palette.png" id="4"]
+
+[resource]
+resource_name = "water_inland"
+shader = ExtResource("1")
+shader_parameter/ripple_map = ExtResource("2")
+shader_parameter/foam_map = ExtResource("3")
+shader_parameter/depth_palette = ExtResource("4")
+shader_parameter/shallow_color = Color(0.22, 0.35, 0.24, 1)
+shader_parameter/deep_color = Color(0.055, 0.13, 0.11, 1)
+shader_parameter/ripple_scale = 0.12
+shader_parameter/ripple_strength = 0.36
+shader_parameter/water_roughness = 0.31
+shader_parameter/default_depth = 0.56
+shader_parameter/foam_amount = 0.14
