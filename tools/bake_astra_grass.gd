@@ -27,6 +27,8 @@ func run() -> void:
 	spacing = 1.0 if scenery.track_id in ["astra_coast", "colombo_city"] else 2.0
 	var atlas := bake(scenery)
 	var output := "res://assets/tracks/grass_%s.res" % scenery.track_id
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--grass-bake-output="):output=argument.trim_prefix("--grass-bake-output=")
 	var result := ResourceSaver.save(atlas, output, ResourceSaver.FLAG_COMPRESS)
 	print(JSON.stringify({"status": "PASS" if result == OK else "FAIL", "output": output, "size": atlas.samples.get_size()}))
 	atlas = null
@@ -56,6 +58,7 @@ func bake(scenery: LeoTrackEnvironment) -> Bake:
 		var faces: PackedVector3Array = entry.faces
 		for index in range(0, faces.size(), 3):
 			rasterize(pose * faces[index], pose * faces[index + 1], pose * faces[index + 2], origin, dimensions, water_heights)
+	var green_only := String(scenery.game.track_definition.metadata.get("scene","")).contains("/sri_lanka_beta5/")
 	var paving := bake_paving(scenery.get_parent(), origin, dimensions)
 	var image := Image.create_empty(dimensions.x, dimensions.y, false, Image.FORMAT_RGF)
 	var elevation := Vector2(INF, -INF)
@@ -81,7 +84,7 @@ func bake(scenery: LeoTrackEnvironment) -> Bake:
 	for z in dimensions.y:
 		for x in dimensions.x:
 			var height := heights[z * dimensions.x + x]
-			if not is_finite(height) or water_heights[z * dimensions.x + x] >= height - 0.14:
+			if not is_finite(height) or (green_only and height < 3.5) or water_heights[z * dimensions.x + x] >= height - 0.14:
 				continue
 			if touches_paving(x, z, height, paving, dimensions):
 				paved_samples += 1

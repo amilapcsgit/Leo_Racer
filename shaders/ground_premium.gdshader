@@ -8,7 +8,10 @@ uniform sampler2D grass_normal : hint_normal,filter_linear_mipmap,repeat_enable;
 uniform sampler2D grass_roughness : filter_linear_mipmap,repeat_enable;
 uniform sampler2D grass_ao : filter_linear_mipmap,repeat_enable;
 uniform sampler2D grass_height : filter_linear_mipmap,repeat_enable;
+global uniform bool leo_hd_grass;
 uniform bool grass_displacement = false;
+uniform float grass_repeat_m = 8.0;
+uniform float grass_min_height = -1000.0;
 uniform vec3 terrain_palette=vec3(1.);
 uniform sampler2D ground_albedo : source_color,filter_linear_mipmap,repeat_enable;
 uniform sampler2D ground_normal : hint_normal,filter_linear_mipmap,repeat_enable;
@@ -16,10 +19,10 @@ float hash(vec2 cell){vec3 p=fract(vec3(cell.xyx)*.1031);p+=dot(p,p.yzx+33.33);r
 float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 void vertex(){
  world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
- if (grass_displacement && landscaped) {
+ if (leo_hd_grass && grass_displacement && landscaped) {
   float range_fade=1.-smoothstep(12.,45.,distance(world,CAMERA_POSITION_WORLD));
-  float relief=(textureLod(grass_height,world.xz/4.,1.).r-.5)*.035;
-  VERTEX+=inverse(mat3(MODEL_MATRIX))*vec3(0.,relief*range_fade,0.);
+  float relief=(textureLod(grass_height,world.xz/grass_repeat_m,1.).r-.5)*.035;
+  VERTEX+=inverse(mat3(MODEL_MATRIX))*vec3(0.,relief*range_fade*smoothstep(grass_min_height-1.0,grass_min_height,world.y),0.);
  }
 }
 void fragment(){
@@ -35,9 +38,9 @@ void fragment(){
  vec3 vegetation=mix(grass,forest,canopy)*terrain_palette;
  vec3 surface=mix(soil,vegetation,landscaped ? .92 : .62);
  if(coastal)surface=mix(surface,sand,smoothstep(.43,.75,patch)*.70);
- vec2 grass_uv=world.xz/4.;
+ vec2 grass_uv=world.xz/grass_repeat_m;
  vec3 mapped_grass=texture(grass_albedo,grass_uv).rgb;
- float coverage=landscaped ? .82 : .48;
+ float coverage=(landscaped ? .82 : .48)*smoothstep(grass_min_height-1.0,grass_min_height,world.y);
  if(coastal) coverage*=1.-smoothstep(.43,.75,patch)*.70;
  surface=mix(surface,mapped_grass*terrain_palette,coverage);
  AO=mix(1.,texture(grass_ao,grass_uv).r,coverage*.65);

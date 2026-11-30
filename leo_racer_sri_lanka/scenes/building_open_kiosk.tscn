@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/building_open_kiosk_lod0.res" id="1"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/building_open_kiosk_lod1.res" id="2"]
+
+[node name="BuildingOpenKiosk" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+visibility_range_begin = 0.0
+visibility_range_end = 38.0
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+visibility_range_begin = 38.0
+visibility_range_end = 135.0
+cast_shadow = 0

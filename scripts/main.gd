@@ -510,13 +510,27 @@ func apply_graphics() -> void:
 	if world.find_children("RaceReflection*","ReflectionProbe",false,false).is_empty() and (human_count==1 or RenderingServer.get_current_rendering_method()=="forward_plus"):
 		LeoGraphics.install_reflections(world,circuit)
 	LeoGraphics.apply(world,environment,graphics_quality,human_count==2,state=="garage")
+	if chosen_track_id == "wennappuwa" and String(track_definition.metadata.get("scene", "")).contains("/sri_lanka_beta5"):
+		environment.tonemap_exposure = 1.1
+		environment.adjustment_saturation = 1.18
+		environment.adjustment_contrast = 1.01
+		var race_sun := world.get_node_or_null("RaceSun") as DirectionalLight3D
+		if race_sun:
+			race_sun.shadow_opacity = 0.55
+			race_sun.shadow_blur = 2.1
+	RenderingServer.global_shader_parameter_set("leo_hd_grass",graphics.hd_grass)
+	world.set_meta("performance_mode",graphics.performance_mode)
+	for clump in get_tree().get_nodes_in_group("pilot_grass"):
+		if world.is_ancestor_of(clump):clump.visible=graphics.grass_3d
+	for foliage in get_tree().get_nodes_in_group("performance_foliage"):
+		if world.is_ancestor_of(foliage):LeoTrackPolish.set_foliage_range(foliage,graphics.performance_mode)
 	if is_instance_valid(track_environment):
 		track_environment.set_quality(graphics.environment_detail, graphics_quality, human_count == 2)
 	race_environment.enforce_graphics()
 	if graphics:graphics.apply()
 
 func set_graphics_quality(value: int) -> void:
-	graphics_quality=clampi(value,0,2);graphics.preset(graphics_quality);apply_graphics();save_settings()
+	graphics_quality=clampi(value,0,2);graphics.preset(value);apply_graphics();save_settings()
 
 func set_camera_fov(value: float) -> void:
 	base_camera_fov=clampf(value,55.,75.);save_settings()
@@ -595,7 +609,45 @@ func set_race_variant(value: String) -> void:
 	race_variant=value if value in ["static","dusk_night"] else "static"
 	save_settings()
 
+var race_start_pending := false
+
 func start_race() -> void:
+	if race_start_pending:
+		return
+	race_start_pending = true
+	log_race_start("preparing")
+	await build_race_start()
+	race_start_pending = false
+
+func log_race_start(stage_name: String) -> void:
+	var slots := []
+	for slot in human_count:
+		var local := local_players[slot]
+		var camera_path := ""
+		if is_instance_valid(local.camera) and local.camera.is_inside_tree():
+			camera_path = String(local.camera.get_path())
+		slots.append({"slot": slot, "requested_car": String(local.vehicle_id), "device": input_router.players[slot].device, "camera": camera_path})
+	var log := FileAccess.open("user://race-start.jsonl", FileAccess.READ_WRITE if FileAccess.file_exists("user://race-start.jsonl") else FileAccess.WRITE)
+	if log:
+		if log.get_length() > 65536:
+			log = FileAccess.open("user://race-start.jsonl", FileAccess.WRITE)
+		log.seek_end()
+		log.store_line(JSON.stringify({"stage": stage_name, "track": chosen_track_id, "renderer": RenderingServer.get_current_rendering_method(), "slots": slots}))
+
+func race_view_ready() -> bool:
+	for slot in human_count:
+		var local := local_players[slot]
+		if not is_instance_valid(local.kart) or not is_instance_valid(local.camera):
+			return false
+		if local.kart != karts[slot] or local.kart.vehicle_key != String(local.vehicle_id) or local.kart.control_input != input_router.players[slot]:
+			return false
+		if local.camera.get_viewport().get_camera_3d() != local.camera:
+			return false
+		if human_count == 2 and split_view.views[slot].render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+			return false
+	return true
+
+func build_race_start() -> void:
 	if catalog.vehicles.is_empty():show_content_manager();return
 	var roster_problem:=prepare_ai_roster()
 	if not roster_problem.is_empty():show_ai_roster_problem(roster_problem);return
@@ -632,6 +684,8 @@ func start_race() -> void:
 	if not await race_environment.prepare(get_tree(),chosen_track_id,race_variant=="dusk_night"):
 		loading.show_failure("The Dusk to Night lighting pack is missing or damaged.",start_race,func():loading.hide();return_menu());return
 	race_environment.configure(world,environment,chosen_track_id,race_variant=="dusk_night")
+	var backdrop := world.find_child("WennappuwaParallaxPanorama",true,false) as MeshInstance3D
+	if backdrop:backdrop.visible=race_variant!="dusk_night"
 	get_tree().paused=false;paused=false
 	remove_racers()
 	stage.hide();world.show()
@@ -685,7 +739,16 @@ func start_race() -> void:
 	loading.stage("Warming up the race view…",95)
 	track_environment.prepare_grass_field()
 	hud.show_race();input_router.gameplay_enabled=false
+	log_race_start("warming_views")
 	await LeoRaceWarmup.prepare(self)
+	if not race_view_ready() and split_view:
+		split_view.activate(human_count==2)
+		await get_tree().process_frame
+	if not race_view_ready():
+		log_race_start("camera_or_input_handoff_failed")
+		loading.show_failure("The race view could not start. Retry to rebuild both player views.",start_race,func():loading.hide();return_menu())
+		return
+	log_race_start("ready")
 	state="countdown";countdown=3.6
 	loading.hide()
 	input_router.gameplay_enabled=true;input_router.clear_all();input_router.sync_held()

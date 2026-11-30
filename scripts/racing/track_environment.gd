@@ -17,6 +17,7 @@ const PilotBake := preload("res://addons/grass_field/grass_bake.gd")
 const PilotProvider := preload("res://addons/grass_field/grass_baked_provider.gd")
 const PilotWheel := preload("res://addons/grass_field/grass_interactor.gd")
 var grass_field: PilotField
+var atlas_path := ""
 
 var game: Node3D
 var circuit: LeoCircuit
@@ -71,21 +72,25 @@ func configure(owner_game: Node3D) -> void:
 	grass_mesh.surface_set_material(0, grass_material)
 
 func matches_grass_atlas(course: LeoTrackDefinition) -> bool:
-	if not ResourceLoader.exists(GRASS_BAKE_PATTERN % track_id):
-		return false
 	var registry: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/config/grass-atlases.json"))
-	var expected: Dictionary = registry.get(track_id, {})
+	var base: Dictionary = registry.get(track_id, {})
+	var candidates := [base] + Array(base.get("variants",[]))
 	var route_path := course.folder.path_join(String(course.metadata.get("route", "")))
-	if FileAccess.get_sha256(route_path) != expected.get("route"):
-		return false
+	var route_sha := FileAccess.get_sha256(route_path)
 	var packs: Array = course.metadata.get("packs", [])
-	return packs.map(func(pack): return pack.get("sha256","")) == expected.get("packs", [])
+	var pack_hashes := packs.map(func(pack): return pack.get("sha256",""))
+	for expected: Dictionary in candidates:
+		var path := String(expected.get("atlas",GRASS_BAKE_PATTERN % track_id))
+		if route_sha == expected.get("route") and pack_hashes == expected.get("packs",[]) and ResourceLoader.exists(path):
+			atlas_path=path
+			return true
+	return false
 
 func prepare_grass_field() -> void:
-	if grass_probe != "field":
+	if grass_probe != "field" or not game.graphics.grass_3d or is_instance_valid(grass_field):
 		return
 	var baked := PilotProvider.new()
-	baked.atlas = load(GRASS_BAKE_PATTERN % track_id) as PilotBake
+	baked.atlas = load(atlas_path) as PilotBake
 	if not baked.atlas or not baked.atlas.samples:
 		baked.free()
 		grass_probe = "current"
@@ -136,6 +141,13 @@ func register(node: MeshInstance3D) -> void:
 	var box := node.global_transform * node.get_aabb()
 	# Authored roles take precedence; names/shader text support untagged legacy content.
 	if role == "water" or (role.is_empty() and (name_text in ["IndianOcean", "LotusLagoon", "BeiraInspiredLake", "KandyLakeColomboWater"] or (code.contains("uniform bool ocean") and code.contains("lake_radius")))):
+		if node.has_meta("sri_lanka_material"):
+			if material and String(game.track_definition.metadata.get("scene","")).contains("/sri_lanka_beta5"):
+				material.shader = WATER
+				material.set_shader_parameter("detail",tier)
+			water[id] = {"material": material, "bounds": box, "faces": node.mesh.get_faces(), "pose": node.global_transform, "plane": node.mesh is PlaneMesh}
+			node.tree_exiting.connect(func():water.erase(id),CONNECT_ONE_SHOT)
+			return
 		var updated := ShaderMaterial.new()
 		updated.shader = WATER
 		var ocean: bool = name_text == "IndianOcean" or (material and material.get_shader_parameter("ocean") == true)
@@ -197,7 +209,8 @@ func change_tier(value: int) -> void:
 	tier = value
 	apply_grass_field_quality()
 	grass_material.set_shader_parameter("detail", tier)
-	for entry in water.values(): entry.material.set_shader_parameter("detail",tier)
+	for entry in water.values():
+		if entry.material and entry.material.shader==WATER:entry.material.set_shader_parameter("detail",tier)
 	for tile in tiles.values():
 		tile.multimesh.visible_instance_count = mini(tile.multimesh.instance_count, blade_counts()[tier])
 		tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if tier == 2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -232,6 +245,14 @@ func apply_window(frame_ms: float) -> void:
 		above_budget = 0
 
 func _process(dt: float) -> void:
+	if not game.graphics.grass_3d:
+		remove_grass_field()
+		for tile in tiles.values():tile.hide()
+		return
+	if grass_probe == "field" and not is_instance_valid(grass_field) and game.state in ["countdown","race"]:
+		prepare_grass_field()
+	if grass_probe == "current":
+		for tile in tiles.values():tile.show()
 	var now := Time.get_ticks_usec()
 	if last_frame_us > 0: tick_quality((now-last_frame_us)/1000000.)
 	last_frame_us = now

@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 config/name="Leo Racer"
-config/version="2.8.1"
+config/version="2.8.2"
 run/main_scene="res://scenes/bootstrap.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://assets/art/astra/leo_road_crest.png"
@@ -38,3 +38,9 @@ project/assembly_name="LeoRacer"
 
 [editor_plugins]
 enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/EZ-Tree-Godot-Port/plugin.cfg", "res://addons/modular_garage/plugin.cfg", "res://addons/road-generator/plugin.cfg")
+
+[shader_globals]
+leo_hd_grass={
+"type": "bool",
+"value": false
+}

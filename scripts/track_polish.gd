@@ -27,6 +27,11 @@ static func apply_node(node: GeometryInstance3D, world: Node3D) -> void:
 	# Compiled lighting cells carry the older boolean tag. Upgrade their surface
 	# too, while preserving the near/far lighting partition in their shader.
 	if int(node.get_meta("polish_revision",0))==REVISION:return
+	if node.has_meta("pilot_foliage"):
+		node.add_to_group("performance_foliage")
+		node.set_meta("original_foliage_range",node.visibility_range_end)
+		set_foliage_range(node,bool(world.get_meta("performance_mode",false)))
+	if node.has_meta("sri_lanka_material"):return
 	var profile: Dictionary=world.get_meta("polish_profile",{})
 	var mesh: Mesh=node.mesh if node is MeshInstance3D else (node.multimesh.mesh if node is MultiMeshInstance3D and node.multimesh else null)
 	if not mesh:return
@@ -38,8 +43,11 @@ static func apply_node(node: GeometryInstance3D, world: Node3D) -> void:
 	var tree:=world.get_tree()
 	node.tree_exiting.connect(func():retire_materials(retained,tree))
 	var plant_assets: Array=["res://assets/models/colombo/shade_tree_0.res","res://assets/models/colombo/shade_tree_1.res","res://assets/models/colombo/shade_tree_2.res","res://assets/models/colombo/bush_common.glb","res://shared/landmarks/forest.glb"]
-	var plant:=String(node.get_meta("shared_asset","")) in plant_assets
+	var plant:=String(node.get_meta("shared_asset","")) in plant_assets or String(node.name).begins_with("Foliage")
 	if plant:
+		node.add_to_group("performance_foliage")
+		node.set_meta("original_foliage_range",node.visibility_range_end)
+		set_foliage_range(node,bool(world.get_meta("performance_mode",false)))
 		node.visibility_range_end_margin=maxf(node.visibility_range_end_margin,40.)
 		if RenderingServer.get_current_rendering_method()=="forward_plus":node.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	var original_override: Material=node.material_override
@@ -153,3 +161,8 @@ static func put_material(node: GeometryInstance3D, surface: int, material: Mater
 					if original.use_custom_data:instances.set_instance_custom_data(index,original.get_instance_custom_data(index))
 			node.multimesh=instances;node.material_override=null;node.set_meta("polish_mesh_instance",true)
 		node.multimesh.mesh.surface_set_material(surface,material)
+
+
+static func set_foliage_range(node: GeometryInstance3D, enabled: bool) -> void:
+	var original := float(node.get_meta("original_foliage_range",0.0))
+	node.visibility_range_end = minf(original,155.0) if enabled and original > 0.0 else (155.0 if enabled else original)

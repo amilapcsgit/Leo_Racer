@@ -40,8 +40,8 @@ static func build(front: LeoFrontend) -> void:
 		status.text="Keep this display? Reverting in %d seconds."%graphics.remaining() if graphics.pending else "Display ready. Changes are saved when confirmed.")
 	timer.start()
 	front.label(display,"RENDERING",26,Color("67d6db"))
-	var quality:=choice(front,display,"Quality",["Low","Medium","High","Custom"],3 if graphics.custom else game.graphics_quality)
-	quality.set_item_disabled(3,true)
+	var quality:=choice(front,display,"Quality",["Low","Medium","High","Ultra","Custom"],4 if graphics.custom else (3 if graphics.ultra else game.graphics_quality))
+	quality.set_item_disabled(4,true)
 	var aa:=CheckButton.new();aa.text="Anti-aliasing · MSAA 2×";aa.button_pressed=graphics.aa;display.add_child(aa)
 	var glow:=CheckButton.new();glow.text="Glow";glow.button_pressed=graphics.glow;display.add_child(glow)
 	var blur:=CheckButton.new();blur.text="Motion Blur";blur.button_pressed=graphics.motion_blur;blur.disabled=game.reduced_motion;display.add_child(blur)
@@ -51,16 +51,30 @@ static func build(front: LeoFrontend) -> void:
 	var draw_distance:=choice(front,display,"Draw Distance",["Near","Standard","Far","Very Far"],graphics.draw_distance)
 	draw_distance.item_selected.connect(graphics.set_draw_distance)
 	front.label(display,"Higher settings preload scenery farther ahead and use more memory.",20,Color("b9c7d6"))
+	var scenery_buttons := {}
+	for entry in [["grass_3d","3D Grass"],["hd_grass","HD Grass Displacement"],["performance_mode","Performance Mode"],["show_fps","Show FPS"]]:
+		var setting: String=entry[0]
+		var toggle := CheckButton.new()
+		toggle.text=entry[1]
+		toggle.button_pressed=graphics.get(setting)
+		display.add_child(toggle)
+		scenery_buttons[setting]=toggle
+		toggle.toggled.connect(func(value: bool):
+			graphics.set_scenery_option(setting,value)
+			scenery_buttons["show_fps"].set_pressed_no_signal(graphics.show_fps)
+			if setting!="show_fps":quality.select(4))
 	var upscaling:=choice(front,display,"Upscaling",["Native / Bilinear","FSR 2 · Quality","FSR 2 · Balanced"],graphics.upscale if graphics.supported_upscaling() else 0)
 	upscaling.disabled=not graphics.supported_upscaling()
 	if not graphics.supported_upscaling():front.label(display,"FSR 2 requires Forward+. Compatibility uses native/bilinear scaling.",20,Color("b9c7d6"))
 	for entry in [[aa,"aa"],[glow,"glow"],[blur,"motion_blur"]]:
 		var key: String=entry[1]
-		entry[0].toggled.connect(func(value):graphics.set_option(key,value);quality.select(3))
-	upscaling.item_selected.connect(func(index):graphics.set_option("upscale",index);quality.select(3))
+		entry[0].toggled.connect(func(value):graphics.set_option(key,value);quality.select(4))
+	upscaling.item_selected.connect(func(index):graphics.set_option("upscale",index);quality.select(4))
 	quality.item_selected.connect(func(index):
-		if index>=3:return
-		game.set_graphics_quality(index);aa.set_pressed_no_signal(graphics.aa);glow.set_pressed_no_signal(graphics.glow);blur.set_pressed_no_signal(graphics.motion_blur);upscaling.select(0))
+		if index>=4:return
+		game.set_graphics_quality(index);aa.set_pressed_no_signal(graphics.aa);glow.set_pressed_no_signal(graphics.glow);blur.set_pressed_no_signal(graphics.motion_blur);upscaling.select(0)
+		for key in scenery_buttons:scenery_buttons[key].set_pressed_no_signal(graphics.get(key))
+		environment_detail.select(graphics.environment_detail);draw_distance.select(graphics.draw_distance))
 	front.label(display,"Split-screen caps scenery quality at Medium. Your AA, glow and blur choices apply to both views.",20,Color("b9c7d6"))
 	var audio: VBoxContainer=pages.Audio
 	front.label(audio,"AUDIO MIX",26,Color("67d6db"))

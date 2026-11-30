@@ -2,11 +2,11 @@
 
 **A 3D arcade racer on Sri Lankan roads, built in Godot for Windows. Pick a car in the live showroom, race solo against AI, or share the screen with a second player.**
 
-[![Download Windows Installer](docs/media/download-windows.svg)](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.1/LeoRacer-Setup.exe) · [Portable ZIP](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.1/LeoRacer-2.8.1-win64.zip) · [Official website](https://leoracer.amilaperera.it/)
+[![Download Windows Installer](docs/media/download-windows.svg)](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.2/LeoRacer-Setup.exe) · [Portable ZIP](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.2/LeoRacer-2.8.2-win64.zip) · [SHA-256 checksums](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.2/SHA256SUMS.txt) · [Official website](https://leoracer.amilaperera.it/)
 
-[![The Leo Racer driver selector and interactive 3D car showroom](docs/screenshots/2.7.0/garage.png)](docs/screenshots/2.7.0/garage.png)
+[![Two cars on the Wennappuwa finish approach in Ultra split-screen](docs/screenshots/2.8.2/wennappuwa-ultra.jpg)](docs/screenshots/2.8.2/wennappuwa-ultra.jpg)
 
-*The live 3D garage, captured in-engine in 2.7.0.*
+*Wennappuwa Street Circuit, captured in-game from the playtested 2.8.2 build.*
 
 **21 cars · 6 drivers · 4 Sri Lankan circuits · 1–2 local players · 1–10 laps · Offline play**
 
@@ -15,6 +15,8 @@ I started Leo Racer for my son, **Shaven Leo**, and have spent months building, 
 [The garage](#the-3d-garage) · [Circuits](#circuits) · [Play on Windows](#play-on-windows) · [Controls](#controls) · [Creator tools](#creator-tools) · [How I built it](#how-i-built-it)
 
 ## The 3D garage
+
+[![The live 3D driver and car showroom](docs/screenshots/2.7.0/garage.png)](docs/screenshots/2.7.0/garage.png)
 
 Orbit and zoom around a live 3D model, compare speed, grip and launch stats, and choose a driver before heading to the grid. Cars have their own wheel setups, materials and handling. In split-screen, each player picks their own driver and car.
 
@@ -35,16 +37,24 @@ Drift to build charge, find a slipstream, and spend nitro on the next straight. 
 | **Kandy Lake Circuit** | Lakeside corners in Sri Lanka's hill country |
 | **Wennappuwa Street Circuit** | Unranked street racing in solo and local split-screen |
 
-Choose 1–10 laps and static lighting or **Dusk to Night**. In 2.8.1, Easy, Assisted and Standard handling presets offer different speeds and steering response. Records in 2.8.1 also account for the handling preset.
+| Astra Lotus Coast | Colombo City Grand Prix |
+|---|---|
+| ![Astra Lotus Coast gameplay](docs/screenshots/2.5.0/astra.png) | ![Colombo City Grand Prix gameplay](docs/screenshots/2.5.0/colombo.png) |
+| **Kandy Lake Circuit** | **Wennappuwa Street Circuit** |
+| ![Kandy Lake Circuit gameplay](docs/screenshots/2.5.0/kandy.png) | ![Wennappuwa Street Circuit in Ultra](docs/screenshots/2.8.2/wennappuwa-ultra.jpg) |
+
+Wennappuwa now has grounded roadside trees, textured grass, a tropical panorama, and clear spaces around the church and school. **Graphics** offers separate 3D Grass and HD Grass Displacement switches, Draw Distance, Ultra, Performance Mode, and an FPS display.
+
+Choose 1–10 laps and static lighting or **Dusk to Night**. Easy, Assisted and Standard handling offer different speeds and steering response. Records are grouped by handling preset.
 
 ## Play on Windows
 
 | Download | What you get |
 |---|---|
-| [**Windows installer**](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.1/LeoRacer-Setup.exe) | Stable 2.8.1, with shortcuts, 21 cars and all four circuits |
-| [**Portable ZIP**](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.1/LeoRacer-2.8.1-win64.zip) | The same stable game in a folder you can extract and run |
+| [**Windows installer**](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.2/LeoRacer-Setup.exe) | Stable 2.8.2, with shortcuts, 21 cars and all four circuits |
+| [**Portable ZIP**](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.2/LeoRacer-2.8.2-win64.zip) | The same stable game in a folder you can extract and run |
 
-The Windows x64 builds include their runtime. You can install and play offline without a separate Godot or .NET SDK installation. Download verification and release notes are on the [stable release page](https://github.com/amilapcsgit/Leo_Racer/releases/tag/v2.8.1).
+The Windows x64 builds include their runtime. You can install and play offline without a separate Godot or .NET SDK installation. Download verification and release notes are on the [stable release page](https://github.com/amilapcsgit/Leo_Racer/releases/tag/v2.8.2).
 
 New profiles start on Astra Lotus Coast with Bigster, three laps, Assisted handling, and Reduced Motion enabled.
 
@@ -52,7 +62,7 @@ New profiles start on Astra Lotus Coast with Bigster, three laps, Assisted handl
 2. If Forward+ gives you graphics problems or Vulkan is unavailable, run `Play Compatibility.cmd` from the game folder.
 3. Select **Go Race**, choose **SOLO** or **SPLIT SCREEN**, pick your circuit and car, then select **START RACE**.
 
-### Bonus cars to experiment with
+### Experimental cars from 2.8.1
 
 [![Download Experimental Additional Cars](docs/media/download-experimental-cars.svg)](https://github.com/amilapcsgit/Leo_Racer/releases/download/v2.8.1/LeoRacer-AdditionalCars-2.8.1.zip)
 
@@ -82,7 +92,7 @@ Two local players can share a keyboard, use separate controllers, or mix input d
 | **Offline Track Kit** | Bring in OpenStreetMap geography and elevation through Earth2Road, then edit the race line, grade and scenery in Godot. Validate and export a standalone track pack. The included Kandy example can be opened offline. [Track Kit guide](sdk/track-kit/README.md) |
 | **Grass Field** | A Godot addon I built for the `2.8` branch. It uses batches of 3D grass blades, adjusts density and geometry with distance, and supports baked track data or a live Terrain3D provider. It can track two cameras for split-screen. [Addon and demo documentation](addons/grass_field/README.md) |
 
-The Windows source build uses **Godot 4.7.2 .NET** and the pinned toolchain. The packaging entry point is `tools/ultra_windows.ps1 -Package`. [Development setup](docs/COLOMBO_SETUP.md) · [Content architecture](docs/MODULARITY.md) · [Media pack](https://github.com/amilapcsgit/Leo_Racer/releases/tag/v2.7.1)
+The Windows source build uses **Godot 4.7.2 .NET** and the pinned toolchain. The packaging entry point is `tools/ultra_windows.ps1 -Package`. For a local track staging folder, pass `-TrackSource`. Otherwise the 2.8.2 build script restores the tracks from the stable portable archive and checks each file against the committed lock. [Development setup](docs/COLOMBO_SETUP.md) · [Content architecture](docs/MODULARITY.md) · [Media pack](https://github.com/amilapcsgit/Leo_Racer/releases/tag/v2.7.1)
 
 ## How I built it
 

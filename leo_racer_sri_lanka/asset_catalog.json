@@ -1,0 +1,4099 @@
+{
+  "materials": {
+    "bush_leaves": {
+      "alpha_scissor": 0.392156862745098,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/bush_leaves_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/bush_leaves_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/bush_leaves_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/bush_leaves_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/bush_leaves.tres"
+    },
+    "canopy_bark": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_bark_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_bark_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_bark_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_bark_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_bark.tres"
+    },
+    "canopy_branch": {
+      "alpha_scissor": 0.196078431372549,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_branch_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_branch_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_branch_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_branch_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_branch.tres"
+    },
+    "canopy_filler": {
+      "alpha_scissor": 0.549019607843137,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_filler_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_filler_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_filler_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_filler_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_filler.tres"
+    },
+    "canopy_leaves": {
+      "alpha_scissor": 0.211764705882353,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_leaves_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_leaves_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_leaves_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_leaves_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_leaves.tres"
+    },
+    "canopy_small_leaves": {
+      "alpha_scissor": 0.352941176470588,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_small_leaves_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_small_leaves_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_small_leaves_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_small_leaves_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_small_leaves.tres"
+    },
+    "canopy_vines": {
+      "alpha_scissor": 0.262745098039216,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/canopy_vines_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/canopy_vines_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/canopy_vines_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/canopy_vines_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/canopy_vines.tres"
+    },
+    "coastal_sand": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/coastal_sand_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/coastal_sand_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/coastal_sand_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/coastal_sand_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/coastal_sand_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/coastal_sand.tres"
+    },
+    "concrete_weathered": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/concrete_weathered_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/concrete_weathered_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/concrete_weathered_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/concrete_weathered_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/concrete_weathered_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/concrete_weathered.tres"
+    },
+    "concrete_weathered_parallax": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/concrete_weathered_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/concrete_weathered_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/concrete_weathered_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/concrete_weathered_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/concrete_weathered_roughness.png"
+      },
+      "parallax": true,
+      "path": "res://leo_racer_sri_lanka/materials/concrete_weathered_parallax.tres"
+    },
+    "forest_floor": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/forest_floor_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/forest_floor_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/forest_floor_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/forest_floor_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/forest_floor_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/forest_floor.tres"
+    },
+    "grass_billboard": {
+      "alpha_scissor": 0.48,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/grass_billboard_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/grass_billboard_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/grass_billboard_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/grass_billboard_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/grass_billboard.tres"
+    },
+    "grass_clump": {
+      "alpha_scissor": 0.48,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/grass_clump_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/grass_clump_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/grass_clump_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/grass_clump_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/grass_clump.tres"
+    },
+    "metal_weathered": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/metal_weathered_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/metal_weathered_normal.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/metal_weathered.tres"
+    },
+    "paint_charcoal": {
+      "alpha_scissor": null,
+      "maps": {},
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/paint_charcoal.tres",
+      "tint": [
+        0.18,
+        0.2,
+        0.19
+      ]
+    },
+    "paint_ochre": {
+      "alpha_scissor": null,
+      "maps": {},
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/paint_ochre.tres",
+      "tint": [
+        0.68,
+        0.48,
+        0.17
+      ]
+    },
+    "paint_terracotta": {
+      "alpha_scissor": null,
+      "maps": {},
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/paint_terracotta.tres",
+      "tint": [
+        0.61,
+        0.22,
+        0.13
+      ]
+    },
+    "paint_turquoise": {
+      "alpha_scissor": null,
+      "maps": {},
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/paint_turquoise.tres",
+      "tint": [
+        0.12,
+        0.43,
+        0.39
+      ]
+    },
+    "paint_warm_white": {
+      "alpha_scissor": null,
+      "maps": {},
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/paint_warm_white.tres",
+      "tint": [
+        0.86,
+        0.82,
+        0.72
+      ]
+    },
+    "palm_bark": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/palm_bark_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/palm_bark_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/palm_bark_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/palm_bark_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/palm_bark.tres"
+    },
+    "palm_fronds": {
+      "alpha_scissor": 0.419607843137255,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/palm_fronds_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/palm_fronds_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/palm_fronds_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/palm_fronds_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/palm_fronds.tres"
+    },
+    "road_asphalt": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/road_asphalt_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/road_asphalt_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/road_asphalt_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/road_asphalt_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/road_asphalt_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/road_asphalt.tres"
+    },
+    "road_asphalt_clean": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/road_asphalt_clean_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/road_asphalt_clean_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/road_asphalt_clean_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/road_asphalt_clean_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/road_asphalt_clean.tres"
+    },
+    "road_asphalt_parallax": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/road_asphalt_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/road_asphalt_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/road_asphalt_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/road_asphalt_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/road_asphalt_roughness.png"
+      },
+      "parallax": true,
+      "path": "res://leo_racer_sri_lanka/materials/road_asphalt_parallax.tres"
+    },
+    "road_marking_white_dashed": {
+      "alpha_scissor": 0.48,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/road_marking_white_dashed_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/road_marking_white_dashed_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/road_marking_white_dashed_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/road_marking_white_dashed_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/road_marking_white_dashed.tres"
+    },
+    "road_marking_yellow_double": {
+      "alpha_scissor": 0.48,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/road_marking_yellow_double_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/road_marking_yellow_double_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/road_marking_yellow_double_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/road_marking_yellow_double_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/road_marking_yellow_double.tres"
+    },
+    "rock_granite": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/rock_granite_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/rock_granite_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/rock_granite_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/rock_granite_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/rock_granite_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/rock_granite.tres"
+    },
+    "roof_corrugated_blue": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/roof_corrugated_blue_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/roof_corrugated_blue_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/roof_corrugated_blue_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/roof_corrugated_blue.tres"
+    },
+    "soil_red": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/soil_red_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/soil_red_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/soil_red_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/soil_red_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/soil_red_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/soil_red.tres"
+    },
+    "soil_sandy": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/soil_sandy_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/soil_sandy_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/soil_sandy_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/soil_sandy_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/soil_sandy_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/soil_sandy.tres"
+    },
+    "terrain_grass": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/terrain_grass_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/terrain_grass_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/terrain_grass_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/terrain_grass_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/terrain_grass_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/terrain_grass.tres"
+    },
+    "terrain_mud": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/terrain_mud_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/terrain_mud_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/terrain_mud_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/terrain_mud_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/terrain_mud_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/terrain_mud.tres"
+    },
+    "terrain_pebbles": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/terrain_pebbles_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/terrain_pebbles_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/terrain_pebbles_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/terrain_pebbles_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/terrain_pebbles_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/terrain_pebbles.tres"
+    },
+    "terrain_pebbles_parallax": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/terrain_pebbles_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/terrain_pebbles_ao.png",
+        "height": "res://leo_racer_sri_lanka/textures/terrain_pebbles_height.png",
+        "normal": "res://leo_racer_sri_lanka/textures/terrain_pebbles_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/terrain_pebbles_roughness.png"
+      },
+      "parallax": true,
+      "path": "res://leo_racer_sri_lanka/materials/terrain_pebbles_parallax.tres"
+    },
+    "understory_leaves": {
+      "alpha_scissor": 0.364705882352941,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/understory_leaves_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/understory_leaves_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/understory_leaves_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/understory_leaves_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/understory_leaves.tres"
+    },
+    "understory_stem": {
+      "alpha_scissor": 0.372549019607843,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/understory_stem_albedo.png",
+        "ao": "res://leo_racer_sri_lanka/textures/understory_stem_ao.png",
+        "normal": "res://leo_racer_sri_lanka/textures/understory_stem_normal.png",
+        "roughness": "res://leo_racer_sri_lanka/textures/understory_stem_roughness.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/understory_stem.tres"
+    },
+    "wall_brick": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/wall_brick_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/wall_brick_normal.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/wall_brick.tres"
+    },
+    "wall_concrete": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/wall_concrete_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/wall_concrete_normal.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/wall_concrete.tres"
+    },
+    "wall_industrial_concrete": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/wall_industrial_concrete_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/wall_industrial_concrete_normal.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/wall_industrial_concrete.tres"
+    },
+    "wood_weathered": {
+      "alpha_scissor": null,
+      "maps": {
+        "albedo": "res://leo_racer_sri_lanka/textures/wood_weathered_albedo.png",
+        "normal": "res://leo_racer_sri_lanka/textures/wood_weathered_normal.png"
+      },
+      "parallax": false,
+      "path": "res://leo_racer_sri_lanka/materials/wood_weathered.tres"
+    }
+  },
+  "models": {
+    "building_open_kiosk": {
+      "default_lod": 0,
+      "geometry_glb": "source_maps/building_open_kiosk_lod0.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -1.60954403877258,
+            -0.0812773108482361,
+            -2.35425090789795
+          ],
+          "bounds_size_m": [
+            3.9520320892334,
+            3.24827837944031,
+            4.6303539276123
+          ],
+          "lod": 0,
+          "materials": [
+            "paint_terracotta",
+            "metal_weathered",
+            "paint_ochre",
+            "paint_turquoise"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/building_open_kiosk_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 38.0,
+          "source": "myassets/beachbar/strandbar.dae",
+          "source_node": "bar_a400",
+          "triangles": 492
+        },
+        {
+          "bounds_position_m": [
+            -1.5962769985199,
+            -0.0780078694224358,
+            -2.3507719039917
+          ],
+          "bounds_size_m": [
+            3.92549800872803,
+            3.23221397399902,
+            4.62336397171021
+          ],
+          "lod": 1,
+          "materials": [
+            "paint_terracotta",
+            "paint_ochre",
+            "paint_turquoise"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/building_open_kiosk_lod1.res",
+          "range_begin_m": 38.0,
+          "range_end_m": 135.0,
+          "source": "myassets/beachbar/strandbar.dae",
+          "source_node": "bar_a25",
+          "triangles": 174
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/building_open_kiosk.tscn",
+      "visual_only": true
+    },
+    "building_roofed_outpost": {
+      "default_lod": 0,
+      "geometry_glb": "source_maps/building_roofed_outpost_lod0.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -3.5503523349762,
+            -2.99946975708008,
+            -3.51542997360229
+          ],
+          "bounds_size_m": [
+            8.17263793945313,
+            9.71030807495117,
+            7.03085994720459
+          ],
+          "lod": 0,
+          "materials": [
+            "wall_concrete",
+            "paint_charcoal",
+            "metal_weathered",
+            "roof_corrugated_blue",
+            "wall_industrial_concrete"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/building_roofed_outpost_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 220.0,
+          "source": "myassets/monolitt/smallhouse.dae",
+          "source_node": "smallhouse_a150",
+          "triangles": 392
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/building_roofed_outpost.tscn",
+      "visual_only": true
+    },
+    "grass_tuft_01": {
+      "default_lod": 2,
+      "geometry_glb": "source_maps/grass_tuft_01_lod2.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -0.428619205951691,
+            -0.00135761266574264,
+            -0.613556265830994
+          ],
+          "bounds_size_m": [
+            0.911777079105377,
+            1.12288129329681,
+            1.21779000759125
+          ],
+          "lod": 0,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_01_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 8.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var1/Var1_LOD0.fbx",
+          "source_node": "_5a87_Var1_LOD0",
+          "triangles": 1267
+        },
+        {
+          "bounds_position_m": [
+            -0.408999681472778,
+            -0.00131433492060751,
+            -0.601373314857483
+          ],
+          "bounds_size_m": [
+            0.892382979393005,
+            1.19100511074066,
+            1.20560705661774
+          ],
+          "lod": 1,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_01_lod1.res",
+          "range_begin_m": 8.0,
+          "range_end_m": 16.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var1/Var1_LOD1.fbx",
+          "source_node": "_babc_Var1_LOD1",
+          "triangles": 700
+        },
+        {
+          "bounds_position_m": [
+            -0.42997732758522,
+            -0.00156588549725711,
+            -0.613747119903564
+          ],
+          "bounds_size_m": [
+            0.914731979370117,
+            1.1912567615509,
+            1.2295343875885
+          ],
+          "lod": 2,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_01_lod2.res",
+          "range_begin_m": 16.0,
+          "range_end_m": 30.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var1/Var1_LOD2.fbx",
+          "source_node": "_5434_Var1_LOD2",
+          "triangles": 404
+        },
+        {
+          "bounds_position_m": [
+            -0.437635004520416,
+            0.000355644238879904,
+            -7.0035454768913e-08
+          ],
+          "bounds_size_m": [
+            0.937503814697266,
+            1.12689113616943,
+            9.99999974737875e-06
+          ],
+          "lod": 3,
+          "materials": [
+            "grass_billboard"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_01_lod3.res",
+          "range_begin_m": 30.0,
+          "range_end_m": 55.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var1/Var1_LOD3.fbx",
+          "source_node": "_151a_Var1_LOD3",
+          "triangles": 2
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/grass_tuft_01.tscn",
+      "visual_only": true
+    },
+    "grass_tuft_02": {
+      "default_lod": 2,
+      "geometry_glb": "source_maps/grass_tuft_02_lod2.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -0.312206834554672,
+            -0.00135638180654496,
+            -0.257257759571075
+          ],
+          "bounds_size_m": [
+            0.52266252040863,
+            0.497225075960159,
+            0.523554265499115
+          ],
+          "lod": 0,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_02_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 8.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var2/Var2_LOD0.fbx",
+          "source_node": "_1c68_Var2_LOD0",
+          "triangles": 560
+        },
+        {
+          "bounds_position_m": [
+            -0.312251567840576,
+            -0.00141208502463996,
+            -0.257257759571075
+          ],
+          "bounds_size_m": [
+            0.533923625946045,
+            0.497585415840149,
+            0.529934108257294
+          ],
+          "lod": 1,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_02_lod1.res",
+          "range_begin_m": 8.0,
+          "range_end_m": 16.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var2/Var2_LOD1.fbx",
+          "source_node": "_11dd_Var2_LOD1",
+          "triangles": 280
+        },
+        {
+          "bounds_position_m": [
+            -0.31413871049881,
+            -0.00164152146317065,
+            -0.257257759571075
+          ],
+          "bounds_size_m": [
+            0.52459442615509,
+            0.497894823551178,
+            0.528461515903473
+          ],
+          "lod": 2,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_02_lod2.res",
+          "range_begin_m": 16.0,
+          "range_end_m": 30.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var2/Var2_LOD2.fbx",
+          "source_node": "_b6ae_Var2_LOD2",
+          "triangles": 140
+        },
+        {
+          "bounds_position_m": [
+            -0.315524399280548,
+            0.000355644238879904,
+            -7.30529450265749e-08
+          ],
+          "bounds_size_m": [
+            0.539843559265137,
+            0.497715592384338,
+            9.99999974737875e-06
+          ],
+          "lod": 3,
+          "materials": [
+            "grass_billboard"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_02_lod3.res",
+          "range_begin_m": 30.0,
+          "range_end_m": 55.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var2/Var2_LOD3.fbx",
+          "source_node": "_aa89_Var2_LOD3",
+          "triangles": 2
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/grass_tuft_02.tscn",
+      "visual_only": true
+    },
+    "grass_tuft_03": {
+      "default_lod": 2,
+      "geometry_glb": "source_maps/grass_tuft_03_lod2.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -0.376193702220917,
+            -0.00127010350115597,
+            -0.241767421364784
+          ],
+          "bounds_size_m": [
+            0.585735976696014,
+            0.649246037006378,
+            0.632337868213654
+          ],
+          "lod": 0,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_03_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 8.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var3/Var3_LOD0.fbx",
+          "source_node": "_77eb_Var3_LOD0",
+          "triangles": 768
+        },
+        {
+          "bounds_position_m": [
+            -0.373457491397858,
+            -0.00127010350115597,
+            -0.240690499544144
+          ],
+          "bounds_size_m": [
+            0.582999765872955,
+            0.649246037006378,
+            0.631260991096497
+          ],
+          "lod": 1,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_03_lod1.res",
+          "range_begin_m": 8.0,
+          "range_end_m": 16.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var3/Var3_LOD1.fbx",
+          "source_node": "_eb73_Var3_LOD1",
+          "triangles": 378
+        },
+        {
+          "bounds_position_m": [
+            -0.363322108983994,
+            -0.00160859827883542,
+            -0.240690499544144
+          ],
+          "bounds_size_m": [
+            0.572864353656769,
+            0.650447547435761,
+            0.631260991096497
+          ],
+          "lod": 2,
+          "materials": [
+            "grass_clump"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_03_lod2.res",
+          "range_begin_m": 16.0,
+          "range_end_m": 30.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var3/Var3_LOD2.fbx",
+          "source_node": "_28ba_Var3_LOD2",
+          "triangles": 188
+        },
+        {
+          "bounds_position_m": [
+            -0.377448379993439,
+            -0.00345623027533293,
+            -7.092953069332e-08
+          ],
+          "bounds_size_m": [
+            0.597680807113647,
+            0.649236738681793,
+            9.99999974737875e-06
+          ],
+          "lod": 3,
+          "materials": [
+            "grass_billboard"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/grass_tuft_03_lod3.res",
+          "range_begin_m": 30.0,
+          "range_end_m": 55.0,
+          "source": "shapes/groundcover/grass/nyttgress/Var3/Var3_LOD3.fbx",
+          "source_node": "_0e74_Var3_LOD3",
+          "triangles": 2
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/grass_tuft_03.tscn",
+      "visual_only": true
+    },
+    "palm_coconut_leaning": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/palm_coconut_leaning_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -3.87830901145935,
+            -0.575149297714233,
+            -0.265624105930328
+          ],
+          "bounds_size_m": [
+            7.73896884918213,
+            10.2157487869263,
+            14.949294090271
+          ],
+          "lod": 0,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_leaning_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 20.0,
+          "source": "shapes/trees/trees_palm/palm_bend_sml.dae",
+          "source_node": "palm_bend_sml_a2000",
+          "triangles": 2957
+        },
+        {
+          "bounds_position_m": [
+            -3.87831091880798,
+            -0.578897714614868,
+            -0.437962591648102
+          ],
+          "bounds_size_m": [
+            7.73897695541382,
+            10.2194995880127,
+            15.1194524765015
+          ],
+          "lod": 1,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_leaning_lod1.res",
+          "range_begin_m": 20.0,
+          "range_end_m": 85.0,
+          "source": "shapes/trees/trees_palm/palm_bend_sml.dae",
+          "source_node": "palm_bend_sml_a1100",
+          "triangles": 696
+        },
+        {
+          "bounds_position_m": [
+            -3.87827897071838,
+            -0.578897714614868,
+            -0.437962591648102
+          ],
+          "bounds_size_m": [
+            7.73892688751221,
+            10.2194776535034,
+            15.1194229125977
+          ],
+          "lod": 2,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_leaning_lod2.res",
+          "range_begin_m": 85.0,
+          "range_end_m": 195.0,
+          "source": "shapes/trees/trees_palm/palm_bend_sml.dae",
+          "source_node": "palm_bend_sml_a250",
+          "triangles": 352
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/palm_coconut_leaning.tscn",
+      "visual_only": true
+    },
+    "palm_coconut_small": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/palm_coconut_small_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -3.06936311721802,
+            -0.271009385585785,
+            -3.13572907447815
+          ],
+          "bounds_size_m": [
+            6.35459136962891,
+            8.57529926300049,
+            6.3978443145752
+          ],
+          "lod": 0,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_small_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 20.0,
+          "source": "shapes/trees/trees_palm/palm_small.dae",
+          "source_node": "palm_small_a1700",
+          "triangles": 1275
+        },
+        {
+          "bounds_position_m": [
+            -3.06936407089233,
+            -0.27100670337677,
+            -3.13573098182678
+          ],
+          "bounds_size_m": [
+            6.35459995269775,
+            8.57527542114258,
+            6.39785480499268
+          ],
+          "lod": 1,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_small_lod1.res",
+          "range_begin_m": 20.0,
+          "range_end_m": 75.0,
+          "source": "shapes/trees/trees_palm/palm_small.dae",
+          "source_node": "palm_small_a800",
+          "triangles": 392
+        },
+        {
+          "bounds_position_m": [
+            -3.06932711601257,
+            -0.27100670337677,
+            -3.13571095466614
+          ],
+          "bounds_size_m": [
+            6.35459518432617,
+            8.57526683807373,
+            6.39780807495117
+          ],
+          "lod": 2,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_small_lod2.res",
+          "range_begin_m": 75.0,
+          "range_end_m": 170.0,
+          "source": "shapes/trees/trees_palm/palm_small.dae",
+          "source_node": "palm_small_a200",
+          "triangles": 242
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/palm_coconut_small.tscn",
+      "visual_only": true
+    },
+    "palm_coconut_tall": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/palm_coconut_tall_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -3.86604905128479,
+            -0.602095782756805,
+            -3.73849010467529
+          ],
+          "bounds_size_m": [
+            8.05321979522705,
+            17.9639873504639,
+            7.71941518783569
+          ],
+          "lod": 0,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 25.0,
+          "source": "shapes/trees/trees_palm/palm_medium.dae",
+          "source_node": "palm_medium_a2500",
+          "triangles": 2094
+        },
+        {
+          "bounds_position_m": [
+            -3.86607599258423,
+            -0.652846217155457,
+            -3.73849296569824
+          ],
+          "bounds_size_m": [
+            8.05323791503906,
+            18.0147457122803,
+            7.7194299697876
+          ],
+          "lod": 1,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod1.res",
+          "range_begin_m": 25.0,
+          "range_end_m": 90.0,
+          "source": "shapes/trees/trees_palm/palm_medium.dae",
+          "source_node": "palm_medium_a1300",
+          "triangles": 478
+        },
+        {
+          "bounds_position_m": [
+            -3.8660409450531,
+            -0.652846217155457,
+            -3.73846888542175
+          ],
+          "bounds_size_m": [
+            8.05318164825439,
+            18.014705657959,
+            7.7193717956543
+          ],
+          "lod": 2,
+          "materials": [
+            "palm_bark",
+            "palm_fronds"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/palm_coconut_tall_lod2.res",
+          "range_begin_m": 90.0,
+          "range_end_m": 210.0,
+          "source": "shapes/trees/trees_palm/palm_medium.dae",
+          "source_node": "palm_medium_a250",
+          "triangles": 232
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/palm_coconut_tall.tscn",
+      "visual_only": true
+    },
+    "plant_broadleaf_low": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/plant_broadleaf_low_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -2.65658807754517,
+            -0.27601820230484,
+            -2.17354202270508
+          ],
+          "bounds_size_m": [
+            4.37959384918213,
+            2.77043724060059,
+            3.61639904975891
+          ],
+          "lod": 0,
+          "materials": [
+            "understory_stem",
+            "understory_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/plant_broadleaf_low_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 26.0,
+          "source": "shapes/trees/tropical_wide_leaves/tropical_plant_02_a.dae",
+          "source_node": "tro_plant_02_a_a200",
+          "triangles": 272
+        },
+        {
+          "bounds_position_m": [
+            -2.66433906555176,
+            -0.276390105485916,
+            -2.14480400085449
+          ],
+          "bounds_size_m": [
+            4.37216520309448,
+            2.62679004669189,
+            3.55556297302246
+          ],
+          "lod": 1,
+          "materials": [
+            "understory_stem",
+            "understory_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/plant_broadleaf_low_lod1.res",
+          "range_begin_m": 26.0,
+          "range_end_m": 80.0,
+          "source": "shapes/trees/tropical_wide_leaves/tropical_plant_02_a.dae",
+          "source_node": "tro_plant_02_a_a80",
+          "triangles": 144
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/plant_broadleaf_low.tscn",
+      "visual_only": true
+    },
+    "plant_broadleaf_tall": {
+      "default_lod": 0,
+      "geometry_glb": "source_maps/plant_broadleaf_tall_lod0.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -1.24460601806641,
+            -0.065132200717926,
+            -1.66483497619629
+          ],
+          "bounds_size_m": [
+            3.17719602584839,
+            5.97464895248413,
+            3.34978580474854
+          ],
+          "lod": 0,
+          "materials": [
+            "understory_stem",
+            "understory_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/plant_broadleaf_tall_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 30.0,
+          "source": "shapes/trees/tropical_wide_leaves/tropical_plant_01_a.dae",
+          "source_node": "tro_plant_01_a_a150",
+          "triangles": 30
+        },
+        {
+          "bounds_position_m": [
+            -1.24459302425385,
+            -0.065132200717926,
+            -1.66483497619629
+          ],
+          "bounds_size_m": [
+            3.1771879196167,
+            5.99283933639526,
+            3.34978795051575
+          ],
+          "lod": 1,
+          "materials": [
+            "understory_stem",
+            "understory_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/plant_broadleaf_tall_lod1.res",
+          "range_begin_m": 30.0,
+          "range_end_m": 95.0,
+          "source": "shapes/trees/tropical_wide_leaves/tropical_plant_01_a.dae",
+          "source_node": "tro_plant_01_a_a70",
+          "triangles": 18
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/plant_broadleaf_tall.tscn",
+      "visual_only": true
+    },
+    "rock_granite_flat": {
+      "default_lod": 2,
+      "geometry_glb": "source_maps/rock_granite_flat_lod2.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -2.080806016922,
+            -0.612908720970154,
+            -1.41373300552368
+          ],
+          "bounds_size_m": [
+            4.31306266784668,
+            1.2371301651001,
+            2.69868803024292
+          ],
+          "lod": 0,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 18.0,
+          "source": "shapes/rocks/pac_rock_medium_flat.dae",
+          "source_node": "pac_rock_medium_flat_a600",
+          "triangles": 1102
+        },
+        {
+          "bounds_position_m": [
+            -2.080806016922,
+            -0.589833915233612,
+            -1.41512000560761
+          ],
+          "bounds_size_m": [
+            4.28863906860352,
+            1.20173645019531,
+            2.69227004051209
+          ],
+          "lod": 1,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod1.res",
+          "range_begin_m": 18.0,
+          "range_end_m": 36.0,
+          "source": "shapes/rocks/pac_rock_medium_flat.dae",
+          "source_node": "pac_rock_medium_flat_a300",
+          "triangles": 440
+        },
+        {
+          "bounds_position_m": [
+            -2.08496999740601,
+            -0.58823949098587,
+            -1.40394699573517
+          ],
+          "bounds_size_m": [
+            4.29023504257202,
+            1.19912576675415,
+            2.68215394020081
+          ],
+          "lod": 2,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod2.res",
+          "range_begin_m": 36.0,
+          "range_end_m": 70.0,
+          "source": "shapes/rocks/pac_rock_medium_flat.dae",
+          "source_node": "pac_rock_medium_flat_a100",
+          "triangles": 164
+        },
+        {
+          "bounds_position_m": [
+            -2.06540203094482,
+            -0.537773370742798,
+            -1.36015498638153
+          ],
+          "bounds_size_m": [
+            4.30788898468018,
+            1.20276212692261,
+            2.63728904724121
+          ],
+          "lod": 3,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_flat_lod3.res",
+          "range_begin_m": 70.0,
+          "range_end_m": 170.0,
+          "source": "shapes/rocks/pac_rock_medium_flat.dae",
+          "source_node": "pac_rock_medium_flat_a15",
+          "triangles": 38
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/rock_granite_flat.tscn",
+      "visual_only": true
+    },
+    "rock_granite_small": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/rock_granite_small_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -0.504664897918701,
+            -0.589226722717285,
+            -0.633592903614044
+          ],
+          "bounds_size_m": [
+            1.07217621803284,
+            1.0500476360321,
+            1.38999795913696
+          ],
+          "lod": 0,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_small_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 18.0,
+          "source": "shapes/rocks/pac_rock_small_1.dae",
+          "source_node": "pac_rock_small_1_a400",
+          "triangles": 272
+        },
+        {
+          "bounds_position_m": [
+            -0.503604888916016,
+            -0.584999322891235,
+            -0.637851119041443
+          ],
+          "bounds_size_m": [
+            1.07506120204926,
+            1.02328538894653,
+            1.39066362380981
+          ],
+          "lod": 1,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_small_lod1.res",
+          "range_begin_m": 18.0,
+          "range_end_m": 42.0,
+          "source": "shapes/rocks/pac_rock_small_1.dae",
+          "source_node": "pac_rock_small_1_a200",
+          "triangles": 108
+        },
+        {
+          "bounds_position_m": [
+            -0.484598487615585,
+            -0.574777722358704,
+            -0.646765470504761
+          ],
+          "bounds_size_m": [
+            1.03531444072723,
+            1.03537023067474,
+            1.41714525222778
+          ],
+          "lod": 2,
+          "materials": [
+            "rock_granite"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/rock_granite_small_lod2.res",
+          "range_begin_m": 42.0,
+          "range_end_m": 100.0,
+          "source": "shapes/rocks/pac_rock_small_1.dae",
+          "source_node": "pac_rock_small_1_a70",
+          "triangles": 40
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/rock_granite_small.tscn",
+      "visual_only": true
+    },
+    "shrub_tropical": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/shrub_tropical_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -1.68405199050903,
+            -1.99439203739166,
+            -1.76202595233917
+          ],
+          "bounds_size_m": [
+            3.68198394775391,
+            3.87929010391235,
+            3.66476798057556
+          ],
+          "lod": 0,
+          "materials": [
+            "bush_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/shrub_tropical_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 16.0,
+          "source": "shapes/trees/bush_tropical_1/tro_bush_small.dae",
+          "source_node": "tro_bush_small_a700",
+          "triangles": 445
+        },
+        {
+          "bounds_position_m": [
+            -1.71903002262115,
+            -2.01626706123352,
+            -2.28133392333984
+          ],
+          "bounds_size_m": [
+            3.70194005966187,
+            3.89001202583313,
+            4.40457916259766
+          ],
+          "lod": 1,
+          "materials": [
+            "bush_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/shrub_tropical_lod1.res",
+          "range_begin_m": 16.0,
+          "range_end_m": 38.0,
+          "source": "shapes/trees/bush_tropical_1/tro_bush_small.dae",
+          "source_node": "tro_bush_small_a400",
+          "triangles": 146
+        },
+        {
+          "bounds_position_m": [
+            -1.70982801914215,
+            -2.01626706123352,
+            -2.28133392333984
+          ],
+          "bounds_size_m": [
+            3.69080495834351,
+            3.89001202583313,
+            4.41426658630371
+          ],
+          "lod": 2,
+          "materials": [
+            "bush_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/shrub_tropical_lod2.res",
+          "range_begin_m": 38.0,
+          "range_end_m": 105.0,
+          "source": "shapes/trees/bush_tropical_1/tro_bush_small.dae",
+          "source_node": "tro_bush_small_a150",
+          "triangles": 74
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/shrub_tropical.tscn",
+      "visual_only": true
+    },
+    "tree_broadleaf_canopy": {
+      "default_lod": 3,
+      "geometry_glb": "source_maps/tree_broadleaf_canopy_lod3.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -9.72408103942871,
+            -2.23052501678467,
+            -9.95508193969727
+          ],
+          "bounds_size_m": [
+            19.4190216064453,
+            18.5241737365723,
+            20.8703727722168
+          ],
+          "lod": 0,
+          "materials": [
+            "canopy_bark",
+            "canopy_leaves",
+            "canopy_branch",
+            "canopy_vines",
+            "canopy_filler"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 17.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_medium.dae",
+          "source_node": "tro_tree_2_mediuma1600",
+          "triangles": 3923
+        },
+        {
+          "bounds_position_m": [
+            -9.724440574646,
+            -2.23052406311035,
+            -9.95538806915283
+          ],
+          "bounds_size_m": [
+            19.4196166992188,
+            18.5241737365723,
+            20.8709678649902
+          ],
+          "lod": 1,
+          "materials": [
+            "canopy_bark",
+            "canopy_leaves",
+            "canopy_branch",
+            "canopy_vines",
+            "canopy_filler"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod1.res",
+          "range_begin_m": 17.0,
+          "range_end_m": 33.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_medium.dae",
+          "source_node": "tro_tree_2_mediuma800",
+          "triangles": 3117
+        },
+        {
+          "bounds_position_m": [
+            -9.8727560043335,
+            -2.23052597045898,
+            -10.2494802474976
+          ],
+          "bounds_size_m": [
+            19.6947650909424,
+            18.5287952423096,
+            21.2685298919678
+          ],
+          "lod": 2,
+          "materials": [
+            "canopy_bark",
+            "canopy_leaves",
+            "canopy_branch",
+            "canopy_vines",
+            "canopy_filler"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod2.res",
+          "range_begin_m": 33.0,
+          "range_end_m": 58.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_medium.dae",
+          "source_node": "tro_tree_2_mediuma400",
+          "triangles": 1619
+        },
+        {
+          "bounds_position_m": [
+            -9.8727560043335,
+            -1.02950799465179,
+            -10.2494802474976
+          ],
+          "bounds_size_m": [
+            19.6947650909424,
+            17.3277778625488,
+            21.2685298919678
+          ],
+          "lod": 3,
+          "materials": [
+            "canopy_bark",
+            "canopy_filler",
+            "canopy_leaves"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod3.res",
+          "range_begin_m": 58.0,
+          "range_end_m": 210.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_medium.dae",
+          "source_node": "tro_tree_2_medium_a250",
+          "triangles": 811
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/tree_broadleaf_canopy.tscn",
+      "visual_only": true
+    },
+    "tree_broadleaf_small": {
+      "default_lod": 1,
+      "geometry_glb": "source_maps/tree_broadleaf_small_lod1.glb",
+      "lods": [
+        {
+          "bounds_position_m": [
+            -2.1156370639801,
+            -0.498599201440811,
+            -2.05113291740417
+          ],
+          "bounds_size_m": [
+            3.84306621551514,
+            6.0603289604187,
+            3.91466903686523
+          ],
+          "lod": 0,
+          "materials": [
+            "canopy_bark",
+            "canopy_small_leaves",
+            "canopy_branch"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_small_lod0.res",
+          "range_begin_m": 0.0,
+          "range_end_m": 25.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_tiny.dae",
+          "source_node": "tro_tree_2_tiny_a550",
+          "triangles": 1017
+        },
+        {
+          "bounds_position_m": [
+            -2.244784116745,
+            -0.499295204877853,
+            -2.07344603538513
+          ],
+          "bounds_size_m": [
+            4.02712535858154,
+            6.06870222091675,
+            3.89688205718994
+          ],
+          "lod": 1,
+          "materials": [
+            "canopy_bark",
+            "canopy_small_leaves",
+            "canopy_branch"
+          ],
+          "mesh": "res://leo_racer_sri_lanka/meshes/tree_broadleaf_small_lod1.res",
+          "range_begin_m": 25.0,
+          "range_end_m": 130.0,
+          "source": "shapes/trees/trees_tropical_2/tro_tree_2_tiny.dae",
+          "source_node": "tro_tree_2_tiny_a250",
+          "triangles": 265
+        }
+      ],
+      "scene": "res://leo_racer_sri_lanka/scenes/tree_broadleaf_small.tscn",
+      "visual_only": true
+    }
+  },
+  "root": "res://leo_racer_sri_lanka/",
+  "schema_version": 1.0,
+  "source": "D:\\Progects\\Leoracer_dev\\levels\\parrotbay",
+  "source_credit": "Parrot Bay by nobeam. Public reuse authorization confirmed by the user.",
+  "textures": {
+    "source_maps/grass_billboard_displacement.exr": {
+      "role": "displacement",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Displacement.exr"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ],
+      "precision": "Original source EXR retained byte-for-byte"
+    },
+    "source_maps/grass_billboard_translucency.jpg": {
+      "role": "translucency",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Translucency.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "source_maps/grass_clump_displacement.exr": {
+      "role": "displacement",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Displacement.exr"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ],
+      "precision": "Original source EXR retained byte-for-byte"
+    },
+    "source_maps/grass_clump_translucency.jpg": {
+      "role": "translucency",
+      "size": [
+        2048,
+        2048
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Translucency.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/bush_leaves_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/bush_tropical_1/t_tro_bush_01_leaves_b.color.dds",
+        "shapes/trees/bush_tropical_1/t_tro_bush_01_leaves_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/bush_leaves_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/bush_tropical_1/t_tro_bush_01_leaves_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/bush_leaves_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/bush_tropical_1/t_tro_bush_01_leaves_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/bush_leaves_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/bush_tropical_1/t_tro_bush_01_leaves_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_bark_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_bark_02_b.color.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/canopy_bark_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_bark_02_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/canopy_bark_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_bark_02_nm.normal.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/canopy_bark_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_bark_02_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/canopy_branch_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_branch_02_b.color.dds",
+        "shapes/trees/trees_tropical_2/t_tro_branch_02_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_branch_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_branch_02_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_branch_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_branch_02_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_branch_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_branch_02_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_filler_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_filler_leaves_b.color.dds",
+        "shapes/trees/trees_tropical_2/t_tro_filler_leaves_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_filler_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_filler_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_filler_leaves_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_filler_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_filler_leaves_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_leaves_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_b.color.dds",
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_leaves_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_leaves_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_leaves_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_2/t_tro_tree_02_leaves_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_small_leaves_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_1/t_tro_tree_01_leaves_03_b.color.dds",
+        "shapes/trees/trees_tropical_1/t_tro_tree_01_leaves_03_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_small_leaves_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_1/t_tro_tree_01_leaves_03_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_small_leaves_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_1/t_tro_tree_01_leaves_03_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_small_leaves_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_tropical_1/t_tro_tree_01_leaves_03_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/canopy_vines_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/trees/vines_tropical/t_tro_vines_b.color.dds",
+        "shapes/trees/vines_tropical/t_tro_vines_o.data.dds"
+      ],
+      "source_size": [
+        512,
+        1024
+      ]
+    },
+    "textures/canopy_vines_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/trees/vines_tropical/t_tro_vines_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        512,
+        1024
+      ]
+    },
+    "textures/canopy_vines_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/trees/vines_tropical/t_tro_vines_nm.normal.dds"
+      ],
+      "source_size": [
+        512,
+        1024
+      ]
+    },
+    "textures/canopy_vines_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/trees/vines_tropical/t_tro_vines_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        512,
+        1024
+      ]
+    },
+    "textures/coastal_sand_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_beachsand_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/coastal_sand_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_beachsand_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/coastal_sand_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_beachsand_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/coastal_sand_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_beachsand_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/coastal_sand_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_beachsand_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/concrete_weathered_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_concrete_damaged_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/concrete_weathered_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_concrete_damaged_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/concrete_weathered_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_concrete_damaged_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/concrete_weathered_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_concrete_damaged_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/concrete_weathered_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_concrete_damaged_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/forest_floor_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_forest_floor_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/forest_floor_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_forest_floor_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/forest_floor_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_forest_floor_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/forest_floor_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_forest_floor_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/forest_floor_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_forest_floor_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/grass_billboard_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Albedo.jpg",
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Opacity.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_billboard_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_AO.jpg"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_billboard_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Normal.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_billboard_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Billboard/Billboard_2K_Roughness.jpg"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_clump_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Albedo.jpg",
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Opacity.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_clump_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_AO.jpg"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_clump_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Normal.jpg"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/grass_clump_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/groundcover/grass/nyttgress/Textures/Atlas/si1rzsp_2K_Roughness.jpg"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/metal_weathered_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/buildings/ind_metal_d.color.DDS"
+      ],
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/metal_weathered_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/buildings/ind_metal_nm.normal.DDS"
+      ],
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/palm_bark_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        256,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_trunk_b.color.dds"
+      ],
+      "source_size": [
+        256,
+        1024
+      ]
+    },
+    "textures/palm_bark_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        256,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_trunk_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        256,
+        1024
+      ]
+    },
+    "textures/palm_bark_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        256,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_trunk_nm.normal.dds"
+      ],
+      "source_size": [
+        256,
+        1024
+      ]
+    },
+    "textures/palm_bark_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        256,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_trunk_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        256,
+        1024
+      ]
+    },
+    "textures/palm_fronds_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_leaves_b.color.dds",
+        "shapes/trees/trees_palm/t_palm_leaves_o.data.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/palm_fronds_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_leaves_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/palm_fronds_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_leaves_nm.normal.dds"
+      ],
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/palm_fronds_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/trees/trees_palm/t_palm_leaves_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/road_asphalt_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_asphalt_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_asphalt_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_asphalt_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_asphalt_clean_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        4096
+      ],
+      "source": [
+        "road/t_parrotroadclean_b.color.DDS"
+      ],
+      "source_size": [
+        1024,
+        4096
+      ]
+    },
+    "textures/road_asphalt_clean_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        4096
+      ],
+      "source": [
+        "road/t_parrotroadclean_ao.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        4096
+      ]
+    },
+    "textures/road_asphalt_clean_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        4096
+      ],
+      "source": [
+        "road/t_parrotroadclean_nm.normal.DDS"
+      ],
+      "source_size": [
+        1024,
+        4096
+      ]
+    },
+    "textures/road_asphalt_clean_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        4096
+      ],
+      "source": [
+        "road/t_parrotroadclean_r.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        4096
+      ]
+    },
+    "textures/road_asphalt_detail_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "detail_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "road/detailed_normals/t_asphalt_detail_02_nm.normal.DDS"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_asphalt_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_asphalt_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_asphalt_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_asphalt_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_asphalt_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_asphalt_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/road_marking_white_dashed_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        32,
+        1024
+      ],
+      "source": [
+        "road/t_line_white_discontinue_b.color.DDS",
+        "road/t_line_white_discontinue_o.data.DDS"
+      ],
+      "source_size": [
+        128,
+        4096
+      ]
+    },
+    "textures/road_marking_white_dashed_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        32,
+        1024
+      ],
+      "source": [
+        "road/t_line_white_discontinue_ao.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        128,
+        4096
+      ]
+    },
+    "textures/road_marking_white_dashed_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        32,
+        1024
+      ],
+      "source": [
+        "road/t_line_white_discontinue_nm.normal.DDS"
+      ],
+      "source_size": [
+        128,
+        4096
+      ]
+    },
+    "textures/road_marking_white_dashed_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        32,
+        1024
+      ],
+      "source": [
+        "road/t_line_white_discontinue_r.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        128,
+        4096
+      ]
+    },
+    "textures/road_marking_yellow_double_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        64,
+        1024
+      ],
+      "source": [
+        "road/t_line_yellow_double_b.color.DDS",
+        "road/t_line_yellow_double_o.data.DDS"
+      ],
+      "source_size": [
+        256,
+        4096
+      ]
+    },
+    "textures/road_marking_yellow_double_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        64,
+        1024
+      ],
+      "source": [
+        "road/t_line_yellow_double_ao.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        256,
+        4096
+      ]
+    },
+    "textures/road_marking_yellow_double_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        64,
+        1024
+      ],
+      "source": [
+        "road/t_line_yellow_double_nm.normal.DDS"
+      ],
+      "source_size": [
+        256,
+        4096
+      ]
+    },
+    "textures/road_marking_yellow_double_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        64,
+        1024
+      ],
+      "source": [
+        "road/t_line_yellow_double_r.data.DDS"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        256,
+        4096
+      ]
+    },
+    "textures/rock_granite_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_rocks_pac_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/rock_granite_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_rocks_pac_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/rock_granite_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_rocks_pac_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/rock_granite_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_rocks_pac_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/rock_granite_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_rocks_pac_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/roof_corrugated_blue_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "myassets/gasstation/corrublue.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/roof_corrugated_blue_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "myassets/gasstation/corrublue_n.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/roof_corrugated_blue_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "myassets/gasstation/corrublue_r.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_red_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_jri_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_red_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_jri_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_red_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_jri_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_red_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_jri_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_red_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_jri_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_sandy_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_sandy_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_sandy_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_sandy_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_sandy_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_sandy_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_sandy_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_sandy_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/soil_sandy_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_dirt_sandy_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_macro_grass_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_macro_grass_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_fine_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_grass_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_macro_grass_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_macro_grass_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_grass_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_jri_macro_grass_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_mud_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_mud_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_mud_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_mud_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_mud_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_mud_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_mud_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_mud_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_mud_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_mud_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_pebbles_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_pebbles_b.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_pebbles_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_pebbles_ao.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_pebbles_height.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "height",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_pebbles_h.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_pebbles_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_pebbles_nm.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/terrain_pebbles_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "terrains/t_pebbles_r.png"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/understory_leaves_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_wide_leaves_b.color.dds",
+        "shapes/trees/tropical_wide_leaves/t_tropical_wide_leaves_o.data.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/understory_leaves_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_wide_leaves_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/understory_leaves_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_wide_leaves_nm.normal.dds"
+      ],
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/understory_leaves_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_wide_leaves_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        1024,
+        1024
+      ]
+    },
+    "textures/understory_stem_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_stems_b.color.dds",
+        "shapes/trees/tropical_wide_leaves/t_tropical_stems_o.data.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/understory_stem_ao.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "ao",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_stems_ao.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/understory_stem_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_stems_nm.normal.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/understory_stem_roughness.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/trees/tropical_wide_leaves/t_tropical_stems_r.data.dds"
+      ],
+      "source_channel": "R",
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/wall_brick_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/buildings/ind_bricks_01_d.color.DDS"
+      ],
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/wall_brick_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "shapes/buildings/ind_bricks_01_nm.normal.DDS"
+      ],
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/wall_concrete_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "myassets/chain railing/parrotconcrete2k.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/wall_concrete_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "myassets/chain railing/parrotconcrete2k_n.dds"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/wall_industrial_concrete_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/buildings/ind_concrete_d.color.DDS"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/wall_industrial_concrete_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "shapes/buildings/ind_concrete_nm.normal.DDS"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/water_depth_palette.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": false
+      },
+      "role": "depth_palette",
+      "size": [
+        256,
+        1
+      ],
+      "source": [
+        "water/depthcolor_ramp_island_sea.png"
+      ],
+      "source_size": [
+        256,
+        1
+      ]
+    },
+    "textures/water_foam.png": {
+      "godot_import": {
+        "compress": "lossless",
+        "mipmaps": true
+      },
+      "role": "foam",
+      "size": [
+        512,
+        512
+      ],
+      "source": [
+        "water/foam.dds"
+      ],
+      "source_channel": "A",
+      "source_size": [
+        512,
+        512
+      ]
+    },
+    "textures/water_ripple.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "ripple",
+      "size": [
+        1024,
+        1024
+      ],
+      "source": [
+        "water/ripple_2.png"
+      ],
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "textures/wood_weathered_albedo.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "role": "albedo",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/buildings/ind_trim_wood_d.color.DDS"
+      ],
+      "source_size": [
+        512,
+        1024
+      ]
+    },
+    "textures/wood_weathered_normal.png": {
+      "godot_import": {
+        "compress": "vram",
+        "mipmaps": true
+      },
+      "processing": "BC5 normal XY decoded and positive Z reconstructed",
+      "role": "normal",
+      "size": [
+        512,
+        1024
+      ],
+      "source": [
+        "shapes/buildings/ind_trim_wood_n.normal.DDS"
+      ],
+      "source_size": [
+        512,
+        1024
+      ]
+    }
+  },
+  "water": {
+    "coastal": {
+      "depth_input": "constant or vertex_color_red; 0=shore, 1=deep",
+      "path": "res://leo_racer_sri_lanka/materials/water_coastal.tres",
+      "scene": "res://leo_racer_sri_lanka/scenes/water_coastal_patch.tscn",
+      "shader": "res://leo_racer_sri_lanka/shaders/water_surface.gdshader",
+      "visual_only": true,
+      "world_space_uv": true
+    },
+    "inland": {
+      "depth_input": "constant or vertex_color_red; 0=shore, 1=deep",
+      "path": "res://leo_racer_sri_lanka/materials/water_inland.tres",
+      "scene": "res://leo_racer_sri_lanka/scenes/water_inland_patch.tscn",
+      "shader": "res://leo_racer_sri_lanka/shaders/water_surface.gdshader",
+      "visual_only": true,
+      "world_space_uv": true
+    }
+  }
+}

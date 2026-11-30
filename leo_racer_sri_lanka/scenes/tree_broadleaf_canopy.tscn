@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod0.res" id="1"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod1.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod2.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_canopy_lod3.res" id="4"]
+
+[node name="TreeBroadleafCanopy" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+visibility_range_begin = 0.0
+visibility_range_end = 17.0
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+visibility_range_begin = 17.0
+visibility_range_end = 33.0
+
+[node name="LOD2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3")
+visibility_range_begin = 33.0
+visibility_range_end = 58.0
+
+[node name="LOD3" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4")
+visibility_range_begin = 58.0
+visibility_range_end = 210.0
+cast_shadow = 0

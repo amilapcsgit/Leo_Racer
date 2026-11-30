@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 varying vec3 world_position;
+global uniform bool leo_hd_grass;
 uniform bool grass_displacement=true;
 uniform sampler2D sand_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D sand_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -14,12 +15,12 @@ float terrain_noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);re
 void vertex(){
  world_position=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  vec2 p=world_position.xz;
- if (grass_displacement) {
+ if (leo_hd_grass && grass_displacement) {
   float coast=smoothstep(-132.,-112.,p.x);
   float lagoon=pow((p.x-215.)/85.,2.)+pow((p.y+80.)/125.,2.);
   float grass_mask=coast*smoothstep(1.,1.18,lagoon);
   float range_fade=1.-smoothstep(12.,45.,distance(world_position,CAMERA_POSITION_WORLD));
-  VERTEX.y+=(textureLod(grass_height,p/4.,1.).r-.5)*.035*range_fade*grass_mask;
+  VERTEX.y+=(textureLod(grass_height,p/8.,1.).r-.5)*.035*range_fade*grass_mask;
  }
 }
 void fragment(){
@@ -33,7 +34,7 @@ void fragment(){
  vec3 grass=mix(vec3(.065,.16,.055),vec3(.17,.28,.09),patch);
  float footprint=max(length(dFdx(p)),length(dFdy(p)));
  float detail=mix(.5,terrain_noise(p*4.),1.-smoothstep(.06,.35,footprint));
- vec2 grass_uv=p/4.;
+ vec2 grass_uv=p/8.;
  grass=mix(grass,texture(grass_albedo,grass_uv).rgb,.78);
  AO=mix(texture(grass_ao,grass_uv).r,1.,sandy);
  ALBEDO=mix(grass,sand,sandy)*mix(.94,1.04,detail);

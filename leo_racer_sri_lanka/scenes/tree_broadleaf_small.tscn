@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_small_lod0.res" id="1"]
+[ext_resource type="ArrayMesh" path="res://leo_racer_sri_lanka/meshes/tree_broadleaf_small_lod1.res" id="2"]
+
+[node name="TreeBroadleafSmall" type="Node3D"]
+
+[node name="LOD0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+visibility_range_begin = 0.0
+visibility_range_end = 25.0
+
+[node name="LOD1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+visibility_range_begin = 25.0
+visibility_range_end = 130.0
+cast_shadow = 0

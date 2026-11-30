@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://leo_racer_sri_lanka/materials/water_coastal.tres" id="1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_patch"]
+material = ExtResource("1")
+size = Vector2(64, 64)
+
+[node name="WaterPatch" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_patch")
