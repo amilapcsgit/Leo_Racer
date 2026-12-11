@@ -1,0 +1,157 @@
+extends SceneTree
+
+const TRACK_PATH := "res://mods/tracks/galle_fort/"
+const HALF_WIDTH := 7.0
+const ROAD_Y := 0.0
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func point(value: Array) -> Vector3:
+	return Vector3(value[0], ROAD_Y, value[1])
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 3:
+		quit(2)
+		return
+	var course: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	var output := args[2].path_join("galle_fort")
+	DirAccess.make_dir_recursive_absolute(output)
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(args[1], state) != OK:
+		quit(2)
+		return
+	var world := Node3D.new()
+	world.name = "GalleFort"
+	var model := document.generate_scene(state) as Node3D
+	world.add_child(model)
+	var lighthouse := Vector3(-3.6284, 0, 2.949)
+	var clock := Vector3(3.8984, 0, -1.5895)
+	var anchor := point(course.anchors["Galle Fort Lighthouse"])
+	var mapped := point(course.anchors["Galle Clock Tower"]) - anchor
+	var source := clock - lighthouse
+	var scale_factor := mapped.length() / source.length()
+	var rotation_angle := Vector2(mapped.x, mapped.z).angle_to(Vector2(source.x, source.z))
+	var alignment := Basis(Vector3.UP, rotation_angle).scaled(Vector3.ONE * scale_factor)
+	model.transform = Transform3D(alignment, anchor - alignment * lighthouse - Vector3.UP * (.36 * scale_factor + .12))
+	print("Mosque alignment offset (m): ", (alignment * Vector3(-3.349, 0., 1.897) + model.position).slide(Vector3.UP).distance_to(point(course.anchors["Meeran Jumma Masjid"])))
+	apply_rock(model, args[0].get_base_dir())
+	var samples := racing_line(course.course)
+	add_road(world, samples)
+	add_ocean(world)
+	var route_points := []
+	var length := 0.0
+	for i in samples.size():
+		var p: Vector3 = samples[i]
+		route_points.append([p.x, p.y, p.z])
+		length += p.distance_to(samples[(i + 1) % samples.size()])
+	var recoveries := []
+	for i in 8:
+		recoveries.append({"distance": length * i / 8. + 2.})
+	write_json(output.path_join("route.json"), {"length": length, "width": HALF_WIDTH * 2., "points": route_points,
+		"features": {"grid": {"start": -8., "lanes": [-3.2, 3.2]}, "recoveries": recoveries}})
+	write_json(output.path_join("cells.json"), {"format": 1, "cells": []})
+	var baker = load("res://sdk/track-kit/resource_baker.gd").new(args[2].path_join("galle-baking"), TRACK_PATH)
+	var scene: String = baker.pack(world, "resident")
+	var package := output.path_join("scenery.pck")
+	if not baker.flush(package):
+		world.free()
+		quit(2)
+		return
+	write_json(output.path_join("manifest.json"), {"format": 1, "asset_api": 2, "id": "galle_fort",
+		"name": "Galle Fort Circuit", "version": "1.0.0", "core": {"min": "2.3.1", "max_major": 2},
+		"course_revision": 1, "world_kind": "external", "route": "route.json", "scene": scene,
+		"dependencies": [], "packs": [{"file": "scenery.pck", "sha256": FileAccess.get_sha256(package)}]})
+	FileAccess.open(output.path_join("LICENSE.txt"), FileAccess.WRITE).store_string(
+		"Street geometry Â© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright\nFort geometry and original materials supplied in galle_port.glb.\n")
+	world.free()
+	print("GALLE_BAKE ", length)
+	quit()
+
+func racing_line(raw: Array) -> PackedVector3Array:
+	var curve := Curve3D.new()
+	curve.bake_interval = 1.5
+	for i in raw.size():
+		var p := point(raw[i])
+		var prev := point(raw[posmod(i - 1, raw.size())])
+		var next := point(raw[(i + 1) % raw.size()])
+		var tangent := (next - prev).normalized() * minf(7.0, minf(p.distance_to(prev), p.distance_to(next)) * .27)
+		curve.add_point(p, -tangent, tangent)
+	curve.add_point(curve.get_point_position(0), curve.get_point_in(0), curve.get_point_out(0))
+	var result := PackedVector3Array()
+	var count := ceili(curve.get_baked_length() / 2.0)
+	for i in count:
+		result.append(curve.sample_baked(curve.get_baked_length() * i / count, true))
+	return result
+
+func add_road(world: Node3D, samples: PackedVector3Array) -> void:
+	var strip := SurfaceTool.new()
+	strip.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var left := PackedVector3Array()
+	var right := PackedVector3Array()
+	for i in samples.size():
+		var direction := samples[(i + 1) % samples.size()] - samples[posmod(i - 1, samples.size())]
+		var across := direction.normalized().cross(Vector3.UP) * HALF_WIDTH
+		left.append(samples[i] - across)
+		right.append(samples[i] + across)
+	for i in samples.size():
+		var j := (i + 1) % samples.size()
+		for vertex in [left[i], right[j], right[i], left[i], left[j], right[j]]:
+			strip.set_normal(Vector3.UP)
+			strip.set_uv(Vector2(vertex.x, vertex.z) * .2)
+			strip.add_vertex(vertex)
+	var road := MeshInstance3D.new()
+	road.name = "RaceRoad"
+	road.set_meta("surface_role", "race_road")
+	road.mesh = strip.commit()
+	var finish := StandardMaterial3D.new()
+	finish.albedo_color = Color("3e4143")
+	finish.roughness = .88
+	finish.cull_mode = BaseMaterial3D.CULL_DISABLED
+	road.material_override = finish
+	world.add_child(road)
+	road.create_trimesh_collision()
+
+func add_ocean(world: Node3D) -> void:
+	var sea := MeshInstance3D.new()
+	sea.name = "IndianOcean"
+	sea.position.y = -4.4
+	sea.set_meta("surface_role", "water")
+	sea.set_meta("sri_lanka_material", true)
+	var surface := PlaneMesh.new()
+	surface.size = Vector2.ONE * 2600.
+	surface.subdivide_width = 160
+	surface.subdivide_depth = 160
+	sea.mesh = surface
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/environment_water.gdshader")
+	material.set_shader_parameter("ocean", true)
+	sea.material_override = material
+	world.add_child(sea)
+
+func write_json(path: String, value: Dictionary) -> void:
+	FileAccess.open(path, FileAccess.WRITE).store_string(JSON.stringify(value, "  ") + "\n")
+
+func apply_rock(model: Node3D, directory: String) -> void:
+	var finishes := {}
+	for variant in ["dry", "wet"]:
+		var material := StandardMaterial3D.new()
+		var prefix := directory.path_join("rock-" + variant)
+		material.albedo_texture = ImageTexture.create_from_image(Image.load_from_file(prefix + ".jpg"))
+		material.normal_enabled = true
+		material.normal_scale = .6
+		material.normal_texture = ImageTexture.create_from_image(Image.load_from_file(prefix + "-normal.png"))
+		material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+		material.roughness_texture = ImageTexture.create_from_image(Image.load_from_file(prefix + "-roughness.png"))
+		material.uv1_triplanar = true
+		material.uv1_world_triplanar = true
+		material.uv1_scale = Vector3.ONE * .38
+		finishes[variant] = material
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var name_text := String(mesh.name)
+		if "Line69" in name_text or "Line70" in name_text:
+			mesh.material_override = finishes.wet
+		elif "GalleFortBack" in name_text:
+			mesh.material_override = finishes.dry
