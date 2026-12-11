@@ -38,7 +38,9 @@ func run() -> void:
 	model.transform = Transform3D(alignment, anchor - alignment * lighthouse - Vector3.UP * (.36 * scale_factor + .12))
 	print("Mosque alignment offset (m): ", (alignment * Vector3(-3.349, 0., 1.897) + model.position).slide(Vector3.UP).distance_to(point(course.anchors["Meeran Jumma Masjid"])))
 	apply_rock(model, args[0].get_base_dir())
-	var samples := racing_line(course.course)
+	var samples := perimeter(model)
+	add_ground(world, samples)
+	add_palms(world, samples)
 	add_road(world, samples)
 	add_ocean(world)
 	var route_points := []
@@ -61,8 +63,8 @@ func run() -> void:
 		quit(2)
 		return
 	write_json(output.path_join("manifest.json"), {"format": 1, "asset_api": 2, "id": "galle_fort",
-		"name": "Galle Fort Circuit", "version": "1.0.0", "core": {"min": "2.3.1", "max_major": 2},
-		"course_revision": 1, "world_kind": "external", "route": "route.json", "scene": scene,
+		"name": "Galle Fort Circuit", "version": "1.1.0", "core": {"min": "2.3.1", "max_major": 2},
+		"course_revision": 2, "world_kind": "external", "route": "route.json", "scene": scene,
 		"dependencies": [], "packs": [{"file": "scenery.pck", "sha256": FileAccess.get_sha256(package)}]})
 	FileAccess.open(output.path_join("LICENSE.txt"), FileAccess.WRITE).store_string(
 		"Street geometry Â© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright\nFort geometry and original materials supplied in galle_port.glb.\n")
@@ -155,3 +157,86 @@ func apply_rock(model: Node3D, directory: String) -> void:
 			mesh.material_override = finishes.wet
 		elif "GalleFortBack" in name_text:
 			mesh.material_override = finishes.dry
+
+# Support points of the whole model plus a circular margin produce a smooth,
+# convex centerline that clears the fort even at the inside edge of the road.
+func perimeter(model: Node3D) -> PackedVector3Array:
+	var footprint := PackedVector2Array()
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var bounds := part.get_aabb()
+		for i in 8:
+			var p := model.transform * part.transform * bounds.get_endpoint(i)
+			footprint.append(Vector2(p.x, p.z))
+	var hull := Geometry2D.convex_hull(footprint)
+	var buffered := Geometry2D.offset_polygon(hull.slice(0, hull.size() - 1), 24., Geometry2D.JOIN_ROUND)
+	var outline := buffered[0]
+	var first := 0
+	var longest := 0.
+	for i in outline.size():
+		var length := outline[i].distance_to(outline[(i + 1) % outline.size()])
+		if length > longest:
+			longest = length
+			first = i
+	var raw := []
+	var midpoint := outline[first].lerp(outline[(first + 1) % outline.size()], .5)
+	raw.append([midpoint.x, midpoint.y])
+	for step in outline.size():
+		var p := outline[(first + 1 + step) % outline.size()]
+		raw.append([p.x, p.y])
+	return racing_line(raw)
+
+func add_ground(world: Node3D, samples: PackedVector3Array) -> void:
+	var polygon := PackedVector2Array()
+	for p in samples:
+		polygon.append(Vector2(p.x, p.z))
+	var beach := Geometry2D.offset_polygon(polygon, 23., Geometry2D.JOIN_ROUND)[0]
+	var indices := Geometry2D.triangulate_polygon(beach)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for index in indices:
+		var p := beach[index]
+		surface.set_normal(Vector3.UP)
+		surface.add_vertex(Vector3(p.x, -.7, p.y))
+	var ground := MeshInstance3D.new()
+	ground.name = "CoastalSand"
+	ground.mesh = surface.commit()
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("b0a386")
+	material.roughness = .98
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	ground.material_override = material
+	world.add_child(ground)
+
+func add_palms(world: Node3D, samples: PackedVector3Array) -> void:
+	var path := "res://leo_racer_sri_lanka/source_maps/palm_coconut_tall_lod1.glb"
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(ProjectSettings.globalize_path(path), state) != OK:
+		return
+	var palm := document.generate_scene(state)
+	var center := Vector3.ZERO
+	for p in samples:
+		center += p
+	center /= samples.size()
+	var poses: Array[Transform3D] = []
+	for i in range(20, samples.size(), 25):
+		var point := samples[i]
+		point += (center - point).normalized() * 13.
+		point.y = -.7
+		poses.append(Transform3D(Basis(Vector3.UP, i * .73), point))
+	for part: MeshInstance3D in palm.find_children("*", "MeshInstance3D", true, false):
+		var instances := MultiMesh.new()
+		instances.transform_format = MultiMesh.TRANSFORM_3D
+		instances.mesh = part.mesh
+		instances.instance_count = poses.size()
+		var batch := MultiMeshInstance3D.new()
+		batch.multimesh = instances
+		batch.name = "WennappuwaPalms"
+		var transforms: Array[Transform3D] = []
+		for pose in poses:
+			var adjusted := pose * part.transform
+			adjusted.origin.y -= part.mesh.get_aabb().position.y
+			transforms.append(adjusted)
+		load("res://sdk/track-kit/scene_instances.gd").store(batch, transforms)
+		world.add_child(batch)
+	palm.free()
