@@ -58,10 +58,11 @@ func create_timer(seconds: float,always: bool=true,physics: bool=false,ignore_sc
                    core280_profile='core280_profile', road_corridor280='road_corridor280_probe', input='local_input_test', ranking='local_ranking_test', race='local_race_test')
     mapping['grass_pilot']='grass_pilot'
     mapping['wenn282_scenery']='wenn282_scenery_probe'
+    mapping['wenn283_scenery']='wenn283_scenery_probe'
     for name,source in mapping.items():
         script=(ROOT/'tests'/ (source+'.gd')).read_text(encoding='utf-8')
         script=script.replace('extends SceneTree',adapter,1).replace(',self)',',get_tree())')
-        if name != 'road_corridor280':
+        if name not in ('road_corridor280','wenn283_scenery'):
             script=re.sub(r'(func _process\([^)]*\)\s*->\s*)bool:',r'\1void:',script).replace('return false','return')
         entries['tests/native270/'+name+'.gd']=script.expandtabs(4).encode('utf-8')
     key='scripts/content/bootstrap.gd';entries.pop(key+'.remap',None);entries[key]=(ROOT/key).read_bytes()

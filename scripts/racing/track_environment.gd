@@ -16,8 +16,12 @@ const PilotField := preload("res://addons/grass_field/grass_field.gd")
 const PilotBake := preload("res://addons/grass_field/grass_bake.gd")
 const PilotProvider := preload("res://addons/grass_field/grass_baked_provider.gd")
 const PilotWheel := preload("res://addons/grass_field/grass_interactor.gd")
+const WennappuwaEvening := preload("res://scripts/racing/wennappuwa_evening.gd")
 var grass_field: PilotField
 var atlas_path := ""
+var evening_ground: ShaderMaterial
+var evening_paving: StandardMaterial3D
+var evening_road: Dictionary = {}
 
 var game: Node3D
 var circuit: LeoCircuit
@@ -55,6 +59,8 @@ func configure(owner_game: Node3D) -> void:
 				grass_probe = arg.trim_prefix("--qa-grass=")
 	circuit = game.circuit
 	track_id = String(game.track_definition.id)
+	if WennappuwaEvening.uses_evening(game.track_definition):
+		evening_ground = WennappuwaEvening.make_ground()
 	if grass_probe == "field" and not matches_grass_atlas(game.track_definition):
 		grass_probe = "current"
 	name = "TrackEnvironment"
@@ -98,6 +104,8 @@ func prepare_grass_field() -> void:
 	grass_field = PilotField.new()
 	grass_field.name = "GrassField"
 	grass_field.provider = baked
+	if evening_ground:
+		WennappuwaEvening.set_blades(grass_field)
 	grass_field.add_child(baked)
 	for slot in game.human_count:
 		grass_field.cameras.append(game.local_players[slot].camera)
@@ -122,6 +130,8 @@ func register_grass_wheels(kart: LeoKart) -> void:
 		wheel.add_child(contact)
 
 func _ready() -> void:
+	if evening_ground:
+		WennappuwaEvening.finish_barriers(get_parent())
 	for node in get_parent().find_children("*", "MeshInstance3D", true, false):
 		register(node)
 	get_tree().node_added.connect(on_node_added)
@@ -139,6 +149,23 @@ func register(node: MeshInstance3D) -> void:
 	var material := node.get_active_material(0) as ShaderMaterial if node.mesh.get_surface_count() else null
 	var code := material.shader.code if material and material.shader else ""
 	var box := node.global_transform * node.get_aabb()
+	if evening_ground and role == "paving" and material and node.has_meta("sri_lanka_material"):
+		if not evening_paving:
+			evening_paving = WennappuwaEvening.make_paving(material)
+		node.material_override = evening_paving
+	if evening_ground and role == "race_road" and material and node.has_meta("sri_lanka_material"):
+		var key := material.get_instance_id()
+		if not evening_road.has(key):
+			var refined := material.duplicate() as ShaderMaterial
+			refined.shader = preload("res://shaders/wennappuwa_road.gdshader")
+			for map in ["color_map", "normal_map", "rough_map", "ao_map", "wetness"]:
+				refined.set_shader_parameter(map, material.get_shader_parameter(map))
+			refined.set_shader_parameter("base_albedo_gain", .66)
+			refined.set_shader_parameter("base_roughness", .61)
+			refined.set_shader_parameter("detail_strength", .37)
+			evening_road[key] = refined
+		node.material_override = evening_road[key]
+		return
 	# Authored roles take precedence; names/shader text support untagged legacy content.
 	if role == "water" or (role.is_empty() and (name_text in ["IndianOcean", "LotusLagoon", "BeiraInspiredLake", "KandyLakeColomboWater"] or (code.contains("uniform bool ocean") and code.contains("lake_radius")))):
 		if node.has_meta("sri_lanka_material"):
@@ -171,7 +198,9 @@ func register(node: MeshInstance3D) -> void:
 	elif role in ["terrain_verge","terrain_detail","terrain_backdrop"] or (role.is_empty() and (name_text.begins_with("SculptedAstra") or code.contains("hint_normal") and (code.contains("ground_normal") or code.contains("uv=world.xz*.45")))):
 		if role != "terrain_backdrop":
 			sources[id] = {"node": node, "bounds": box}
-		if code.contains("uniform sampler2D ground_albedo"):
+		if evening_ground and role.begins_with("terrain_"):
+			node.material_override = evening_ground
+		elif code.contains("uniform sampler2D ground_albedo"):
 			material.set_shader_parameter("terrain_palette", Vector3(1.12,.98,.70) if track_id == "astra_coast" else Vector3(1.0,1.06,.93))
 	elif box.size.x >= .65 and box.size.z >= .4 and box.size.x < 100. and box.size.z < 100. and (box.size.y > 1.3 or role in ["landmark_ground","paving"] or "pav" in name_text.to_lower()):
 		blockers[id] = box

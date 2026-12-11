@@ -18,6 +18,7 @@ const EVICT_MARGIN := 160.0
 const FADE_WIDTH := 150.0
 var view_distance := 510.0
 var fade_materials: Dictionary = {}
+var facade_materials: Dictionary = {}
 var stats := {"loads":0,"unloads":0,"peak_cells":0}
 
 func setup(owner_game: Node3D, track: LeoTrackDefinition) -> void:
@@ -84,7 +85,8 @@ func refresh(initial: bool = false) -> void:
 	if busy or halted:return
 	busy=true
 	var positions:=anchors()
-	var load_radius := view_distance + PRELOAD_MARGIN
+	var evening := preload("res://scripts/racing/wennappuwa_evening.gd").uses_evening(definition)
+	var load_radius := view_distance + (300.0 if evening else PRELOAD_MARGIN)
 	var unload_radius := load_radius + EVICT_MARGIN
 	var ordered:=cells.duplicate()
 	ordered.sort_custom(func(a,b):return priority(Vector3(a.center[0],0,a.center[1]))<priority(Vector3(b.center[0],0,b.center[1])))
@@ -113,7 +115,16 @@ func refresh(initial: bool = false) -> void:
 					if item is MeshInstance3D:
 						apply_distance_fade(item)
 					elif item is MultiMeshInstance3D and item.material_override is BaseMaterial3D:
-						item.material_override=faded_material(item.material_override)
+						var finish: BaseMaterial3D = item.material_override
+						if evening and item.has_meta("sri_lanka_material") and finish.normal_enabled and is_equal_approx(finish.normal_scale, .26):
+							if not facade_materials.has(finish):
+								var plaster := finish.duplicate() as BaseMaterial3D
+								plaster.albedo_color *= Color("e2d9cc")
+								plaster.roughness = .79
+								plaster.metallic_specular = .29
+								facade_materials[finish] = plaster
+							finish = facade_materials[finish]
+						item.material_override=faded_material(finish)
 					if item.has_meta("pilot_grass"):
 						item.visible=game.graphics.grass_3d
 						item.add_to_group("pilot_grass")

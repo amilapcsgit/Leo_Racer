@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse, json, os, re, subprocess, time, shutil
 from stage_ultra_content import ROOT, sha
 TESTS={
+    "wenn283_scenery":("tests/wenn283_scenery_probe.gd",None),
     "wenn282_scenery":("tests/wenn282_scenery_probe.gd",None),
     'grass_bake':('tools/bake_astra_grass.gd',None),
     'grass_pilot':('tests/grass_pilot.gd',None),
@@ -54,6 +55,11 @@ def run(kind,compat=False,export=None,extra=()):
     if export:export=Path(export).resolve()
     renderer='compatibility' if compat else 'forward'
     label=('export-' if export else 'source-')+kind+'-'+renderer
+    if kind == 'wenn283_scenery':
+        scenario = next((arg.split('=', 1)[1] for arg in extra if arg.startswith('--wenn-beta-case=')), '')
+        if not re.fullmatch(r'[a-z0-9-]+', scenario):
+            raise ValueError('Supply a short --wenn-beta-case label for the scenery probe')
+        label += '-' + scenario
     if kind == 'grass_bake':
         track = next((arg.split('=', 1)[1] for arg in extra if arg.startswith('--track=')), 'astra_coast')
         if track not in ('astra_coast', 'colombo_city', 'kandy_lake', 'wennappuwa'):
@@ -93,7 +99,7 @@ def run(kind,compat=False,export=None,extra=()):
         if not sdk.exists():sdk=ROOT.parent.parent/'tools/dotnet'
         env['DOTNET_ROOT']=str(sdk);env['PATH']=str(sdk)+os.pathsep+env['PATH']
         command=[str(engine),'--path',str(ROOT),'--script','res://'+script]
-    render=kind in ['wenn282_scenery','grass_pilot','physics','contacts','race','teardown280','tire280','environment280','mirrors279','world279','cockpit279','ui279','speedometer','loading','refinements','capture','release278','ui','polish','garage','visual','previews','impact','finish']
+    render=kind in ['wenn283_scenery','wenn282_scenery','grass_pilot','physics','contacts','race','teardown280','tire280','environment280','mirrors279','world279','cockpit279','ui279','speedometer','loading','refinements','capture','release278','ui','polish','garage','visual','previews','impact','finish']
     command+=['--position','-3200,-3200'] if render else ['--headless']
     if compat:command+=['--rendering-method','gl_compatibility','--rendering-driver','opengl3']
     command+=['--','--drive-test','--track=astra_coast','--vehicles='+str(assets/'vehicles'),'--qa-output='+str(out)]
@@ -111,10 +117,11 @@ def run(kind,compat=False,export=None,extra=()):
     with (out/'process.log').open('w',encoding='utf-8') as log:
         process=subprocess.Popen(command,cwd=Path(export) if export else ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         code=None
+        timeout = 95 if kind == 'wenn283_scenery' or (kind == 'road_corridor280' and '--wenn-beta' in extra) else 1800
         while process.poll() is None:
             time.sleep(.5)
             current=(out/'process.log').read_text(encoding='utf-8',errors='replace')
-            if any(term in current for term in ['SCRIPT ERROR','Parse Error','Corrupted header']) or time.monotonic()-started>1800:
+            if any(term in current for term in ['SCRIPT ERROR','Parse Error','Corrupted header']) or time.monotonic()-started>timeout:
                 process.kill()
                 code=-998;break
         actual=process.wait()

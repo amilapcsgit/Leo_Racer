@@ -377,11 +377,18 @@ func build_world() -> void:
 		day.ground_bottom_color=Color("506563");day.ground_horizon_color=art_profile.sky_horizon
 		var daylight:=Sky.new();daylight.sky_material=day;environment.sky=daylight
 		if not art_profile.sky_visual_path.is_empty() and not art_profile.sky_lighting_path.is_empty():
-			var midday:=ShaderMaterial.new();midday.shader=load("res://shaders/city_midday_sky.gdshader")
-			midday.set_shader_parameter("visual_panorama",LeoAssets.texture(art_profile.sky_visual_path))
-			midday.set_shader_parameter("lighting_panorama",LeoAssets.texture(art_profile.sky_lighting_path))
-			midday.set_shader_parameter("horizon_offset",art_profile.sky_horizon_offset)
-			daylight.sky_material=midday
+			var evening := preload("res://scripts/racing/wennappuwa_evening.gd")
+			if evening.uses_evening(track_definition):
+				daylight.sky_material = evening.make_sky(track_definition, art_profile)
+				var old_sky := world.find_child("WennappuwaParallaxPanorama", true, false) as MeshInstance3D
+				if old_sky:
+					old_sky.hide()
+			else:
+				var midday:=ShaderMaterial.new();midday.shader=load("res://shaders/city_midday_sky.gdshader")
+				midday.set_shader_parameter("visual_panorama",LeoAssets.texture(art_profile.sky_visual_path))
+				midday.set_shader_parameter("lighting_panorama",LeoAssets.texture(art_profile.sky_lighting_path))
+				midday.set_shader_parameter("horizon_offset",art_profile.sky_horizon_offset)
+				daylight.sky_material=midday
 			daylight.process_mode=Sky.PROCESS_MODE_QUALITY
 			environment.adjustment_saturation=1.0;environment.adjustment_contrast=1.03
 	LeoRaceVisuals.build_boosts(world,circuit)
@@ -511,13 +518,14 @@ func apply_graphics() -> void:
 		LeoGraphics.install_reflections(world,circuit)
 	LeoGraphics.apply(world,environment,graphics_quality,human_count==2,state=="garage")
 	if chosen_track_id == "wennappuwa" and String(track_definition.metadata.get("scene", "")).contains("/sri_lanka_beta5"):
-		environment.tonemap_exposure = 1.1
-		environment.adjustment_saturation = 1.18
+		var evening := preload("res://scripts/racing/wennappuwa_evening.gd").uses_evening(track_definition)
+		environment.tonemap_exposure = 1.0 if evening else 1.1
+		environment.adjustment_saturation = 1.09 if evening else 1.18
 		environment.adjustment_contrast = 1.01
 		var race_sun := world.get_node_or_null("RaceSun") as DirectionalLight3D
 		if race_sun:
-			race_sun.shadow_opacity = 0.55
-			race_sun.shadow_blur = 2.1
+			race_sun.shadow_opacity = 0.48 if evening else 0.55
+			race_sun.shadow_blur = 2.5 if evening else 2.1
 	RenderingServer.global_shader_parameter_set("leo_hd_grass",graphics.hd_grass)
 	world.set_meta("performance_mode",graphics.performance_mode)
 	for clump in get_tree().get_nodes_in_group("pilot_grass"):
@@ -685,7 +693,8 @@ func build_race_start() -> void:
 		loading.show_failure("The Dusk to Night lighting pack is missing or damaged.",start_race,func():loading.hide();return_menu());return
 	race_environment.configure(world,environment,chosen_track_id,race_variant=="dusk_night")
 	var backdrop := world.find_child("WennappuwaParallaxPanorama",true,false) as MeshInstance3D
-	if backdrop:backdrop.visible=race_variant!="dusk_night"
+	if backdrop:
+		backdrop.visible = race_variant != "dusk_night" and not preload("res://scripts/racing/wennappuwa_evening.gd").uses_evening(track_definition)
 	get_tree().paused=false;paused=false
 	remove_racers()
 	stage.hide();world.show()

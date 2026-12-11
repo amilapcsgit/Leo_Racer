@@ -3,7 +3,7 @@ var screen: LeoLoadingScreen
 const TRACE=preload("res://scripts/content/boot_trace.gd")
 func _ready() -> void:
 	TRACE.mark("bootstrap_ready")
-	DisplayServer.window_set_title("Leo Racer — 2.8.0")
+	DisplayServer.window_set_title("Leo Racer — " + String(ProjectSettings.get_setting("application/config/version")))
 	screen=LeoLoadingScreen.new();add_child(screen)
 	await get_tree().process_frame
 	LeoRaceAudio.shared(get_tree())
@@ -69,7 +69,7 @@ func begin() -> void:
 		for argument in OS.get_cmdline_user_args():
 			if argument.begins_with("--ultra-check="):
 				var name:=argument.trim_prefix("--ultra-check=")
-				if name not in ["wenn282_scenery","grass_pilot","teardown280","environment280","tire280","finish_order280","swap_width280","core280_profile","road_corridor280","input","ranking","race","audio279","game_logic279","mirrors279","wheels279","cockpit279","world279","ui279","render279","gallery279","loading","refinements","perf278","release278","core","visual","previews","physics","garage","contacts","audit","impact","finish"]:get_tree().quit(2);return
+				if name not in ["wenn283_scenery","wenn282_scenery","grass_pilot","teardown280","environment280","tire280","finish_order280","swap_width280","core280_profile","road_corridor280","input","ranking","race","audio279","game_logic279","mirrors279","wheels279","cockpit279","world279","ui279","render279","gallery279","loading","refinements","perf278","release278","core","visual","previews","physics","garage","contacts","audit","impact","finish"]:get_tree().quit(2);return
 				screen.hide()
 				var trial: Node=load("res://tests/native270/"+name+".gd").new()
 				get_tree().root.add_child(trial);queue_free();return

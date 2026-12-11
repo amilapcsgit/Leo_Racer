@@ -2,6 +2,7 @@ class_name GrassField
 extends Node3D
 
 const SHADER := preload("grass.gdshader")
+const MAPPED_SHADER := preload("grass_mapped.gdshader")
 const Trail := preload("grass_trail.gd")
 const Profile := preload("grass_profile.gd")
 const Provider := preload("grass_provider.gd")
@@ -15,6 +16,10 @@ const MAX_INTERACTORS := 64
 @export var provider: Provider
 @export var profile: Profile = Profile.new()
 @export var cameras: Array[Camera3D]
+@export var mapped_near_mesh: Mesh
+@export var blade_albedo: Texture2D
+@export var blade_normal: Texture2D
+@export var blade_roughness: Texture2D
 @export_flags_3d_render var first_view_layer: int = 1 << 10
 @export_flags_3d_render var second_view_layer: int = 1 << 11
 
@@ -88,11 +93,17 @@ func set_detail(distance: float, density: float) -> void:
 
 func make_material(trail: Trail, far: bool) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
-	material.shader = SHADER
+	var mapped := not far and mapped_near_mesh != null
+	material.shader = MAPPED_SHADER if mapped else SHADER
+	if mapped:
+		material.set_shader_parameter("blade_albedo", blade_albedo)
+		material.set_shader_parameter("blade_normal", blade_normal)
+		material.set_shader_parameter("blade_roughness", blade_roughness)
 	material.set_shader_parameter("far_lod", far)
 	material.set_shader_parameter("fade_end", draw_distance())
-	material.set_shader_parameter("near_lod", NEAR_LOD)
-	material.set_shader_parameter("far_lod_start", FAR_LOD)
+	var close_cutout := mapped_near_mesh != null
+	material.set_shader_parameter("near_lod", 13.0 if close_cutout else NEAR_LOD)
+	material.set_shader_parameter("far_lod_start", 24.0 if close_cutout else FAR_LOD)
 	material.set_shader_parameter("density", draw_density())
 	material.set_shader_parameter("seed", profile.seed)
 	material.set_shader_parameter("blade_height", profile.height)
@@ -115,6 +126,17 @@ func make_tile(mesh: MultiMesh, material: ShaderMaterial, layer: int) -> MultiMe
 	return tile
 
 func make_batch(detailed: bool) -> MultiMesh:
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = mapped_near_mesh if detailed and mapped_near_mesh else build_blade_mesh(detailed)
+	batch.instance_count = ROWS * ROWS
+	for index in batch.instance_count:
+		var x := (float(index % ROWS) + 0.5) * TILE / ROWS
+		var z := (floorf(float(index) / ROWS) + 0.5) * TILE / ROWS
+		batch.set_instance_transform(index, Transform3D(Basis.IDENTITY, Vector3(x, 0.0, z)))
+	return batch
+
+func build_blade_mesh(detailed: bool) -> Mesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for blade in (5 if detailed else 2):
@@ -132,15 +154,7 @@ func make_batch(detailed: bool) -> MultiMesh:
 			surface.set_normal((Vector3.UP + direction * 0.35).normalized())
 			surface.set_uv(Vector2(0, vertex.y))
 			surface.add_vertex(vertex)
-	var batch := MultiMesh.new()
-	batch.transform_format = MultiMesh.TRANSFORM_3D
-	batch.mesh = surface.commit()
-	batch.instance_count = ROWS * ROWS
-	for index in batch.instance_count:
-		var x := (float(index % ROWS) + 0.5) * TILE / ROWS
-		var z := (floorf(float(index) / ROWS) + 0.5) * TILE / ROWS
-		batch.set_instance_transform(index, Transform3D(Basis.IDENTITY, Vector3(x, 0.0, z)))
-	return batch
+	return surface.commit()
 
 func _process(delta: float) -> void:
 	clock += delta
