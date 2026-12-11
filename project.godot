@@ -2,9 +2,9 @@ config_version=5
 
 [application]
 config/name="Leo Racer"
-config/version="2.8.3-beta.2"
+config/version="2.8.3-beta.3"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="Leo Racer 2.8.3 Beta 2"
+config/custom_user_dir_name="Leo Racer 2.8.3 Beta 3"
 run/main_scene="res://scenes/bootstrap.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://assets/art/astra/leo_road_crest.png"

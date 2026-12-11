@@ -112,6 +112,8 @@ def run(kind,compat=False,export=None,extra=()):
     if kind=='unit':command.append('--unit-only')
     if kind=='garage':command.append('--no-captures')
     if kind=='impact':command.append('--impact-only')
+    if any(arg.startswith('--track=') for arg in extra):
+        command.remove('--track=astra_coast')
     command.extend(extra)
     started=time.monotonic()
     with (out/'process.log').open('w',encoding='utf-8') as log:

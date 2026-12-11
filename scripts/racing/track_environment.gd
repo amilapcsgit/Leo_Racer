@@ -131,6 +131,7 @@ func register_grass_wheels(kart: LeoKart) -> void:
 
 func _ready() -> void:
 	if evening_ground:
+		WennappuwaEvening.restore_roadside_trees(get_parent())
 		WennappuwaEvening.finish_barriers(get_parent())
 	for node in get_parent().find_children("*", "MeshInstance3D", true, false):
 		register(node)

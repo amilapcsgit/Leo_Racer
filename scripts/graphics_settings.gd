@@ -89,7 +89,18 @@ func supported_upscaling() -> bool:
 	return RenderingServer.get_current_rendering_method()=="forward_plus"
 
 func apply_view(viewport: Viewport) -> void:
-	viewport.msaa_3d=Viewport.MSAA_2X if aa else Viewport.MSAA_DISABLED
+	viewport.msaa_3d = Viewport.MSAA_DISABLED
+	if aa and upscale == 0:
+		viewport.msaa_3d = Viewport.MSAA_4X if ultra and not performance_mode else Viewport.MSAA_2X
+	elif aa and not supported_upscaling():
+		viewport.msaa_3d = Viewport.MSAA_2X
+	if game.diagnostics_mode:
+		var args := OS.get_cmdline_user_args()
+		if "--sample-aa=2x" in args:
+			viewport.msaa_3d = Viewport.MSAA_2X
+		elif "--sample-aa=taa" in args and supported_upscaling():
+			viewport.msaa_3d = Viewport.MSAA_DISABLED
+			viewport.use_taa = true
 	var dimensions:=Vector2(viewport.get_visible_rect().size)
 	# Fullscreen stays at the monitor's native output; only 3D is scaled.
 	# Split viewports each consume their share of the selected render resolution.

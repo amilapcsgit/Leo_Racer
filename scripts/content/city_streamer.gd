@@ -39,7 +39,7 @@ func anchors() -> Array[Vector3]:
 			if is_instance_valid(kart) and kart.is_inside_tree():
 				result.append(kart.global_position)
 				result.append(kart.global_position + kart.velocity * 2.0)
-				if definition.id == "wennappuwa":
+				if game.circuit.length > 0.0:
 					var lookahead := clampf(kart.velocity.length()*4.0,90.0,250.0)
 					result.append(game.circuit.sample(kart.last_s + lookahead*0.5))
 					result.append(game.circuit.sample(kart.last_s + lookahead))

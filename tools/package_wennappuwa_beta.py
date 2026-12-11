@@ -1,4 +1,4 @@
-"""Stage the 2.8.3 Beta 2 visual overlay on the locked Windows 2.8.2 payload."""
+"""Stage the 2.8.3 Beta 3 visual overlay on the locked Windows 2.8.2 payload."""
 
 import argparse
 import json
@@ -11,12 +11,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import package_ultra as delivery
 from stage_ultra_content import ROOT, sha
 
-VERSION = "2.8.3-beta.2"
-PROFILE = "Leo Racer 2.8.3 Beta 2"
+VERSION = "2.8.3-beta.3"
+PROFILE = "Leo Racer 2.8.3 Beta 3"
 BASELINE = ROOT / "build/Release-2.8.2-Ultra"
-STAGE = ROOT / "build/Release-2.8.3-beta.2-Ultra"
+STAGE = ROOT / "build/Playtest-2.8.3-beta.3-Windows"
 REFERENCE = ROOT / "build/Release-2.8.2-Wennappuwa-Reference"
-DIST = ROOT / "dist/release-2.8.3-beta.2"
+DIST = ROOT / "dist/release-2.8.3-beta.3"
 WENN = Path("GameAssets/tracks/wennappuwa")
 OMIT = {"LeoRacer.pck", "README.txt", "RELEASE_NOTES.md", "TEST_REPORT.md", "release-build.json", "required-payload.json"}
 
@@ -81,6 +81,7 @@ def stage(baked, reference):
     delivery.inject_checks(entries)
     if not reference:
         for path in (
+            "tests/baseline271_drive.gd", "scripts/kart.gd", "scripts/local/camera_views.gd", "scripts/graphics_settings.gd", "shaders/environment_water.gdshader",
             "scripts/main.gd", "scripts/content/city_streamer.gd", "scripts/racing/track_environment.gd", "scripts/racing/wennappuwa_evening.gd",
             "shaders/wennappuwa_road.gdshader", "shaders/wennappuwa_ground.gdshader", "shaders/wennappuwa_evening_sky.gdshader",
             "addons/grass_field/grass_field.gd", "addons/grass_field/grass.gdshader",
@@ -126,11 +127,11 @@ def stage(baked, reference):
     pending_core.replace(output / "LeoRacer.pck")
     if not reference:
         (output / "README.txt").write_text(
-            "Leo Racer 2.8.3 Beta 2\n\nExtract the entire ZIP to a new folder.\n"
+            "Leo Racer 2.8.3 Beta 3\n\nExtract the entire ZIP to a new folder.\n"
             "Start LeoRacer.exe, or run Play Compatibility.cmd for OpenGL.\n"
             "Select Wennappuwa Street Circuit and use the Ultra preset to see the full visual upgrade.\n"
             "3D Grass controls blades. HD Grass Displacement controls ground relief.\n"
-            "This build uses a separate Leo Racer 2.8.3 Beta 2 profile in AppData.\n"
+            "This build uses a separate Leo Racer 2.8.3 Beta 3 profile in AppData.\n"
             "The 2.8.2 installation and its profile remain available for rollback.\n",
             encoding="utf-8",
         )
@@ -142,7 +143,7 @@ def stage(baked, reference):
 
 def package():
     DIST.mkdir(parents=True, exist_ok=True)
-    output = DIST / "LeoRacer-2.8.3-Beta-2-Windows-x64.zip"
+    output = DIST / "LeoRacer-2.8.3-Beta-3-Windows-x64.zip"
     pending_zip = output.with_suffix(".zip.building")
     with ZipFile(pending_zip, "w", compression=ZIP_DEFLATED, compresslevel=2) as archive:
         for file in delivery.files(STAGE):

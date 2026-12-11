@@ -53,7 +53,6 @@ var boost_time := 0.0
 var boost_cooldown := 0.0
 var boost_fuel := 1.0
 var drift_direction := 0.0
-var air_hop := 0.0
 var visual: Node3D
 var chassis: Node3D
 var driver: Node3D
@@ -479,7 +478,14 @@ func prepare_motion(dt: float) -> void:
 			if command.boost and boost_fuel>=1.:
 				boost_fuel=0.;boost(1.6,"HYBRID E-BOOST" if definition.electric_boost else "NITRO BOOST")
 	var steering_rate := 8.0
-	if is_player and not auto_drive and steering_assist > 0.0:
+	if is_player and not auto_drive:
+		var cruise := smoothstep(8.0, 42.0, absf(speed))
+		if not want_drift:
+			desired_steer *= lerpf(1.0, .72, cruise)
+		steering_rate = lerpf(8.0, 5.5, cruise)
+		if is_zero_approx(desired_steer):
+			steering_rate = 10.0
+	if is_player and not auto_drive and steering_assist > 0.0 and not is_zero_approx(desired_steer):
 		var assisted_rate := 4.5
 		if steer * desired_steer < 0.0:
 			assisted_rate = 3.5
@@ -491,7 +497,6 @@ func prepare_motion(dt: float) -> void:
 			boost_fuel=minf(1.,boost_fuel+dt*definition.braking_regeneration*clampf(speed/max_speed,0,1))
 	if want_drift and not drifting:
 		drift_direction = signf(desired_steer)
-		air_hop = .18
 	if drifting and not want_drift:
 		if drift_charge >= .65 and throttle >= -.1:
 			boost(1.0+minf(drift_charge,2.5)*.35,"SUPER DRIFT" if drift_charge>=1.65 else "DRIFT BOOST","drift",2 if drift_charge>=1.65 else 1)
@@ -585,12 +590,11 @@ func _physics_process(dt: float) -> void:
 		boost_cooldown = 2.0
 	# Keep the RC's body response; Reduced Motion suppresses presentation offsets.
 	var reduced:=bool(get_parent().get("reduced_motion")) if get_parent().get("reduced_motion")!=null else false
-	air_hop = move_toward(air_hop, 0, dt * .8)
 
 	var photo:=false
 	if is_player and get_parent().get("local_players")!=null:photo=get_parent().local_players[local_slot].photo
 	update_suspension(dt,reduced or photo,(global_position-motion_origin)/maxf(dt,.001))
-	visual.position.y=(.20 if definition.hovering else 0.) if reduced else ((.20+sin(Time.get_ticks_msec()*.0018)*.055) if definition.hovering else clampf(dynamics.compression.x+air_hop,-.06,.20))
+	visual.position.y=(.20 if definition.hovering else 0.) if reduced else ((.20+sin(Time.get_ticks_msec()*.0018)*.055) if definition.hovering else clampf(dynamics.compression.x,-.06,.20))
 	visual.rotation.z = suspension_roll
 	visual.rotation.y = 0. if reduced else lerp_angle(visual.rotation.y, -drift_direction * .32 if drifting else 0.0, dt * 6)
 	contact_recoil=Vector3.ZERO

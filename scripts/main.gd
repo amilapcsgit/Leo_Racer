@@ -1380,22 +1380,8 @@ func cycle_camera(slot: int) -> void:
 	LeoCameraViews.cycle(local_players[slot]);save_settings()
 
 func update_local_camera(local: LeoLocalPlayer, dt: float) -> void:
-	if not is_instance_valid(local.camera) or not is_instance_valid(local.kart):return
-	var kart:=local.kart
-	var view:=local.camera
-	if reduced_motion:view.fov=base_camera_fov
-	var pose: Transform3D=kart.get_global_transform_interpolated()
-	local.heading=lerp_angle(local.heading,pose.basis.get_euler().y,1.-exp(-dt*6.))
-	local.camera_rig.update(local,view,kart,input_router.players[local.slot],dt,get_world_3d().direct_space_state,human_count==2,reduced_motion)
-	if local.feedback:local.feedback.set_boost_active(kart.boost_time>0 and kart.active)
-	if local.feedback and LeoCameraViews.effective(local)=="chase":
-		var desired_fov: float=local.camera_rig.field_of_view(kart.wheel_motion_speed,float(local.feedback.get_fov_offset()),reduced_motion,base_camera_fov)
-		view.fov=base_camera_fov if reduced_motion else lerpf(view.fov,desired_fov,1.-exp(-dt*12.))
-		var target:=0. if reduced_motion else -kart.steer*deg_to_rad(art_profile.camera_roll_degrees)*clampf(absf(kart.speed)/36.,0.,1.)
-		local.roll=0. if reduced_motion else lerpf(local.roll,target,1.-exp(-dt*6.))
-		view.rotate_object_local(Vector3.FORWARD,local.roll+float(local.feedback.get_shake_roll()))
-		view.position+=view.global_basis*Vector3(local.feedback.get_shake_offset())
-	local.camera_rig.protect(view,kart,get_world_3d().direct_space_state)
+	LeoCameraViews.update_race_view(local, dt, input_router.players[local.slot], get_world_3d().direct_space_state, human_count == 2, reduced_motion, base_camera_fov, art_profile.camera_roll_degrees)
+
 func test_input(action: String, strength: float = 1., slot: int = 0) -> void:
 	if not diagnostics_mode and not smoke_mode and not test_mode and not "--drive-test" in OS.get_cmdline_user_args():return
 	input_router.players[slot].inject_test(action,strength)

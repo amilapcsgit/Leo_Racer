@@ -48,6 +48,21 @@ static func set_blades(field: GrassField) -> void:
 	field.profile.root_color = Color("434725")
 	field.profile.tip_color = Color("85813e")
 
+static func restore_roadside_trees(world: Node3D) -> void:
+	var mesh := load("res://assets/models/colombo/shade_tree_0.res") as Mesh
+	if not mesh:
+		return
+	var bounds := mesh.get_aabb()
+	var scale_factor := 7.0 / maxf(bounds.size.y, .01)
+	for partial: Node3D in world.find_children("LanduRoadsideTree*", "Node3D", true, false):
+		var tree := MeshInstance3D.new()
+		tree.set_meta("restored_roadside_tree", true)
+		tree.mesh = mesh
+		tree.scale = Vector3.ONE * scale_factor
+		tree.position = partial.position - Vector3.UP * bounds.position.y * scale_factor
+		partial.get_parent().add_child(tree)
+		partial.hide()
+
 static func finish_barriers(world: Node3D) -> void:
 	var concrete: StandardMaterial3D
 	for node: MultiMeshInstance3D in world.find_children("*", "MultiMeshInstance3D", true, false):

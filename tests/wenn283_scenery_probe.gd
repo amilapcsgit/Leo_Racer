@@ -22,7 +22,8 @@ func run() -> void:
 	game.diagnostics_mode = true
 	root.add_child(game)
 	await game.initialization_finished
-	if game.chosen_track_id != "wennappuwa":
+	var requested_track := option("--playtest-track", "wennappuwa")
+	if game.chosen_track_id != requested_track:
 		await game.quit_game(2)
 		return
 	var humans := int(option("--qa-humans", "1"))
@@ -51,7 +52,8 @@ func run() -> void:
 			var radiance := day_material.get_shader_parameter("lighting_panorama") as Texture2D
 			okay = okay and sky != null and sky.get_size() == Vector2(4096, 2048)
 			okay = okay and radiance != null and radiance.get_size() == Vector2(2048, 1024)
-	var photo := humans == 1 and not night
+	var aa_mode := option("--sample-aa", "")
+	var photo := humans == 1 and not night and aa_mode.is_empty()
 	if photo:
 		game.hud.hide()
 		for shot: Array in [["start", .97], ["coast", .45], ["inland", .17]]:
@@ -89,7 +91,7 @@ func run() -> void:
 			game.apply_graphics()
 			game.paused = false
 		game.hud.show()
-	position_players(game, .17)
+	position_players(game, .45 if not aa_mode.is_empty() else .17)
 	await create_timer(.8, true, false, true).timeout
 	game.state = "race"
 	for slot in humans:
@@ -101,18 +103,29 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	await create_timer(1.0, true, false, true).timeout
+	if not aa_mode.is_empty():
+		await capture(output.path_join("moving-coast.png"))
 	var times := await drive_sample(5.0)
 	var views: Array = []
 	for slot in humans:
 		var player: LeoLocalPlayer = game.local_players[slot]
 		var viewport := player.camera.get_viewport()
 		views.append(str(viewport.get_visible_rect().size * viewport.scaling_3d_scale))
+	if not aa_mode.is_empty():
+		var expected := Viewport.MSAA_2X if aa_mode == "2x" else Viewport.MSAA_4X
+		okay = okay and (root.use_taa and root.msaa_3d == Viewport.MSAA_DISABLED if aa_mode == "taa" else root.msaa_3d == expected and not root.use_taa)
+	var restored := 0
+	if requested_track == "wennappuwa":
+		for tree: MeshInstance3D in game.world.find_children("*", "MeshInstance3D", true, false):
+			if tree.has_meta("restored_roadside_tree") and tree.is_visible_in_tree():
+				restored += 1
+		okay = okay and restored == 14
 	var collision := collision_digest(game.world)
 	var result := {"status": "PASS" if okay and game.race_view_ready() and times.size() >= 20 else "FAIL",
 		"renderer": RenderingServer.get_current_rendering_method(), "players": humans, "night": night,
 		"p95_ms": percentile(times, .95), "p99_ms": percentile(times, .99), "worst_ms": times.back(),
 		"frames": times.size(), "output_size": str(root.size), "viewports": views,
-		"mapped_grass": mapped, "collision": collision, "environment_tier": game.track_environment.tier}
+		"restored_trees": restored, "msaa": root.msaa_3d, "taa": root.use_taa, "track": str(game.chosen_track_id), "water_surfaces": game.track_environment.water.size(), "mapped_grass": mapped, "collision": collision, "environment_tier": game.track_environment.tier}
 	print("WENN283_SCENERY ", JSON.stringify(result))
 	FileAccess.open(output.path_join("scenery.json"), FileAccess.WRITE).store_string(JSON.stringify(result, "  "))
 	await game.quit_game(0 if result.status == "PASS" else 1)

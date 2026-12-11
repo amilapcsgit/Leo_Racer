@@ -58,3 +58,21 @@ static func visibility(local: LeoLocalPlayer) -> void:
 	var cabin:=local.kart.visual.get_node_or_null("CockpitReadabilityLight")
 	if cabin:cabin.visible=mode=="cockpit"
 	local.camera.cull_mask=mask & ~(1<<16) # Lighting receiver layer is never a visibility bypass.
+
+static func update_race_view(local: LeoLocalPlayer, dt: float, controls, space_state: PhysicsDirectSpaceState3D, split_screen: bool, reduced_motion: bool, base_camera_fov: float, roll_degrees: float) -> void:
+	if not is_instance_valid(local.camera) or not is_instance_valid(local.kart):return
+	var kart:=local.kart
+	var view:=local.camera
+	if reduced_motion:view.fov=base_camera_fov
+	var pose: Transform3D=kart.get_global_transform_interpolated()
+	local.heading=lerp_angle(local.heading,pose.basis.get_euler().y,1.-exp(-dt*6.))
+	local.camera_rig.update(local,view,kart,controls,dt,space_state,split_screen,reduced_motion)
+	if local.feedback:local.feedback.set_boost_active(kart.boost_time>0 and kart.active)
+	if local.feedback and LeoCameraViews.effective(local)=="chase":
+		var desired_fov: float=local.camera_rig.field_of_view(kart.wheel_motion_speed,float(local.feedback.get_fov_offset()),reduced_motion,base_camera_fov)
+		view.fov=base_camera_fov if reduced_motion else lerpf(view.fov,desired_fov,1.-exp(-dt*12.))
+		var target:=0. if reduced_motion else -kart.steer*deg_to_rad(roll_degrees)*clampf(absf(kart.speed)/36.,0.,1.)
+		local.roll=0. if reduced_motion else lerpf(local.roll,target,1.-exp(-dt*6.))
+		view.rotate_object_local(Vector3.FORWARD,local.roll+float(local.feedback.get_shake_roll()))
+		view.position+=view.global_basis*Vector3(local.feedback.get_shake_offset())
+	local.camera_rig.protect(view,kart,space_state)

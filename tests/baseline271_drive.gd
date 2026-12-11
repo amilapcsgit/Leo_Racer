@@ -1,4 +1,5 @@
 extends LeoKart
+var air_hop := 0.0
 # Drive-only regression reference from 2.7.1 commit a34196e.
 func _physics_process(dt: float) -> void:
 	if not circuit: return
